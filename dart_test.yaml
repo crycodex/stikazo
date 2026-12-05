@@ -1,0 +1,3 @@
+tags:
+  ffmpeg:
+    # Ejecuta el ffmpeg del sistema (macOS). Se salta solo si no existe.

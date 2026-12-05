@@ -39,3 +39,13 @@ docs/         ADRs
 - [ADR-001 · FFmpeg](docs/ADR-001-ffmpeg.md): `ffmpeg_kit_flutter_new_full` (LGPL), con H.264 por hardware y libwebp.
 - [ADR-002 · WhatsApp](docs/ADR-002-whatsapp.md): `whatsapp_stickers_injector`.
 - [ADR-003 · Persistencia](docs/ADR-003-persistencia.md): Drift.
+
+## Estado
+
+- **Fase 0**: base, dependencias y ADRs.
+- **Fase 1** (pipeline + UI básica):
+  - Flujo: galería/cámara → editor (encuadre 1:1, 5/10 s, inicio, audio original/archivo/micrófono/ninguno, sincronía ±1 s) → exportación con progreso y cancelar → MP4 + WebP + bandeja.
+  - Desde el sticker: guardar en galería, compartir, abrir WhatsApp y pack WebP sin sonido.
+  - «Mis creaciones» guarda carpetas en documentos; Drift llega en Fase 4.
+
+Pruebas: `flutter test`. Las que corren FFmpeg real (`test/core/ffmpeg/ffmpeg_desktop_test.dart`, etiqueta `ffmpeg`) usan el `ffmpeg` de macOS y se saltan si no está instalado. Los fixtures de `test/fixtures` son sintéticos (lavfi).

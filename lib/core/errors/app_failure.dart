@@ -23,6 +23,23 @@ final class WhatsAppMissingFailure extends AppFailure {
   const new();
 }
 
+/// FFmpeg falló al codificar (por ejemplo, codificador no soportado).
+final class EncodingFailure extends AppFailure {
+  const new(this.logs);
+  final String? logs;
+}
+
+/// El usuario canceló la operación.
+final class CancelledFailure extends AppFailure {
+  const new();
+}
+
+/// WhatsApp rechazó el pack (o hay menos de 3 stickers).
+final class StickerPackFailure extends AppFailure {
+  const new(this.detail);
+  final String detail;
+}
+
 final class UnknownFailure extends AppFailure {
   const new(this.cause);
   final Object cause;

@@ -95,17 +95,413 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
-  /// Nombre visible de la app.
+  /// No description provided for @appTitle.
   ///
   /// In es, this message translates to:
   /// **'Stikazo'**
   String get appTitle;
 
-  /// Texto temporal de la pantalla inicial (Fase 0).
+  /// No description provided for @homeHeadline.
   ///
   /// In es, this message translates to:
-  /// **'Crea stickers con sonido para WhatsApp.'**
-  String get homePlaceholder;
+  /// **'Crea stickers con sonido para WhatsApp'**
+  String get homeHeadline;
+
+  /// No description provided for @homeFromGallery.
+  ///
+  /// In es, this message translates to:
+  /// **'Galería'**
+  String get homeFromGallery;
+
+  /// No description provided for @homeFromGalleryHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Imagen, GIF o video'**
+  String get homeFromGalleryHint;
+
+  /// No description provided for @homeFromCamera.
+  ///
+  /// In es, this message translates to:
+  /// **'Cámara'**
+  String get homeFromCamera;
+
+  /// No description provided for @homeFromCameraHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Graba un video'**
+  String get homeFromCameraHint;
+
+  /// No description provided for @homeMyCreations.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis creaciones'**
+  String get homeMyCreations;
+
+  /// No description provided for @homeNoCreations.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no tienes stickers. Crea el primero.'**
+  String get homeNoCreations;
+
+  /// No description provided for @homeHowTo.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo usarlo en WhatsApp'**
+  String get homeHowTo;
+
+  /// No description provided for @loadingMedia.
+  ///
+  /// In es, this message translates to:
+  /// **'Preparando el archivo…'**
+  String get loadingMedia;
+
+  /// No description provided for @editorTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Editar sticker'**
+  String get editorTitle;
+
+  /// No description provided for @editorFrameHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pellizca para hacer zoom y arrastra para encuadrar'**
+  String get editorFrameHint;
+
+  /// No description provided for @editorDuration.
+  ///
+  /// In es, this message translates to:
+  /// **'Duración'**
+  String get editorDuration;
+
+  /// No description provided for @editorSeconds.
+  ///
+  /// In es, this message translates to:
+  /// **'{seconds} s'**
+  String editorSeconds(int seconds);
+
+  /// No description provided for @editorStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Inicio: {time}'**
+  String editorStart(String time);
+
+  /// No description provided for @editorAudio.
+  ///
+  /// In es, this message translates to:
+  /// **'Audio'**
+  String get editorAudio;
+
+  /// No description provided for @audioOriginal.
+  ///
+  /// In es, this message translates to:
+  /// **'Original'**
+  String get audioOriginal;
+
+  /// No description provided for @audioFile.
+  ///
+  /// In es, this message translates to:
+  /// **'Archivo'**
+  String get audioFile;
+
+  /// No description provided for @audioMic.
+  ///
+  /// In es, this message translates to:
+  /// **'Micrófono'**
+  String get audioMic;
+
+  /// No description provided for @audioNone.
+  ///
+  /// In es, this message translates to:
+  /// **'Sin audio'**
+  String get audioNone;
+
+  /// No description provided for @audioPickFile.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir audio'**
+  String get audioPickFile;
+
+  /// No description provided for @audioRecord.
+  ///
+  /// In es, this message translates to:
+  /// **'Grabar'**
+  String get audioRecord;
+
+  /// No description provided for @audioStop.
+  ///
+  /// In es, this message translates to:
+  /// **'Detener'**
+  String get audioStop;
+
+  /// No description provided for @audioRecording.
+  ///
+  /// In es, this message translates to:
+  /// **'Grabando… {seconds} s / {max} s'**
+  String audioRecording(int seconds, int max);
+
+  /// No description provided for @audioReRecord.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver a grabar'**
+  String get audioReRecord;
+
+  /// No description provided for @audioFragmentStart.
+  ///
+  /// In es, this message translates to:
+  /// **'El audio empieza en: {time}'**
+  String audioFragmentStart(String time);
+
+  /// No description provided for @audioOffset.
+  ///
+  /// In es, this message translates to:
+  /// **'Sincronía: {ms} ms'**
+  String audioOffset(int ms);
+
+  /// No description provided for @audioOffsetHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Positivo: el sonido llega más tarde'**
+  String get audioOffsetHint;
+
+  /// No description provided for @editorCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear sticker'**
+  String get editorCreate;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Creando tu sticker'**
+  String get exportTitle;
+
+  /// No description provided for @exportStageVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'Video con sonido (MP4)'**
+  String get exportStageVideo;
+
+  /// No description provided for @exportStageSticker.
+  ///
+  /// In es, this message translates to:
+  /// **'Sticker sin sonido (WebP)'**
+  String get exportStageSticker;
+
+  /// No description provided for @exportStageTray.
+  ///
+  /// In es, this message translates to:
+  /// **'Últimos detalles'**
+  String get exportStageTray;
+
+  /// No description provided for @exportCancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get exportCancel;
+
+  /// No description provided for @exportBack.
+  ///
+  /// In es, this message translates to:
+  /// **'Volver'**
+  String get exportBack;
+
+  /// No description provided for @creationTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu sticker'**
+  String get creationTitle;
+
+  /// No description provided for @creationSaveToGallery.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar en galería'**
+  String get creationSaveToGallery;
+
+  /// No description provided for @creationSaved.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardado en la galería.'**
+  String get creationSaved;
+
+  /// No description provided for @creationShare.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir'**
+  String get creationShare;
+
+  /// No description provided for @creationOpenWhatsApp.
+  ///
+  /// In es, this message translates to:
+  /// **'Abrir WhatsApp'**
+  String get creationOpenWhatsApp;
+
+  /// No description provided for @creationDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar'**
+  String get creationDelete;
+
+  /// No description provided for @creationDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar este sticker? No se puede deshacer.'**
+  String get creationDeleteConfirm;
+
+  /// No description provided for @creationDeleteYes.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar'**
+  String get creationDeleteYes;
+
+  /// No description provided for @creationDeleteNo.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get creationDeleteNo;
+
+  /// No description provided for @creationWebpReduced.
+  ///
+  /// In es, this message translates to:
+  /// **'Para que el sticker sin sonido pese menos de 500 KB bajamos: {steps}.'**
+  String creationWebpReduced(String steps);
+
+  /// No description provided for @reductionFps.
+  ///
+  /// In es, this message translates to:
+  /// **'fotogramas por segundo'**
+  String get reductionFps;
+
+  /// No description provided for @reductionQuality.
+  ///
+  /// In es, this message translates to:
+  /// **'calidad'**
+  String get reductionQuality;
+
+  /// No description provided for @reductionDuration.
+  ///
+  /// In es, this message translates to:
+  /// **'duración'**
+  String get reductionDuration;
+
+  /// No description provided for @creationSoftwareEncoder.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu teléfono no aceptó el codificador rápido; usamos uno más lento.'**
+  String get creationSoftwareEncoder;
+
+  /// No description provided for @packTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Pack de WhatsApp (sin sonido)'**
+  String get packTitle;
+
+  /// No description provided for @packBody.
+  ///
+  /// In es, this message translates to:
+  /// **'Funciona hoy en cualquier WhatsApp. Los stickers de este pack no tienen sonido.'**
+  String get packBody;
+
+  /// No description provided for @packAnimatedCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Animados: {count}'**
+  String packAnimatedCount(int count);
+
+  /// No description provided for @packStaticCount.
+  ///
+  /// In es, this message translates to:
+  /// **'Estáticos: {count}'**
+  String packStaticCount(int count);
+
+  /// No description provided for @packNeedMore.
+  ///
+  /// In es, this message translates to:
+  /// **'WhatsApp pide al menos {min} stickers por pack. Te faltan {missing}.'**
+  String packNeedMore(int min, int missing);
+
+  /// No description provided for @packSendAnimated.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar pack animado'**
+  String get packSendAnimated;
+
+  /// No description provided for @packSendStatic.
+  ///
+  /// In es, this message translates to:
+  /// **'Enviar pack estático'**
+  String get packSendStatic;
+
+  /// No description provided for @packSent.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo. Revisa WhatsApp para confirmar el pack.'**
+  String get packSent;
+
+  /// No description provided for @creationNoWebp.
+  ///
+  /// In es, this message translates to:
+  /// **'Este sticker no cupo en 500 KB, así que no entra en el pack sin sonido. El MP4 sí está listo.'**
+  String get creationNoWebp;
+
+  /// No description provided for @guideTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómo usarlo en WhatsApp'**
+  String get guideTitle;
+
+  /// No description provided for @guideIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'WhatsApp no deja que otras apps agreguen stickers con sonido. Por eso Stikazo te prepara el clip y tú lo conviertes en sticker desde WhatsApp en tres pasos:'**
+  String get guideIntro;
+
+  /// No description provided for @guideIos1.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca «Guardar en galería».'**
+  String get guideIos1;
+
+  /// No description provided for @guideIos2.
+  ///
+  /// In es, this message translates to:
+  /// **'En WhatsApp, abre un chat → stickers → Crear.'**
+  String get guideIos2;
+
+  /// No description provided for @guideIos3.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige el clip de Stikazo y envíalo. ¡Suena al tocarlo!'**
+  String get guideIos3;
+
+  /// No description provided for @guideAndroid1.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca «Guardar en galería».'**
+  String get guideAndroid1;
+
+  /// No description provided for @guideAndroid2.
+  ///
+  /// In es, this message translates to:
+  /// **'En WhatsApp, abre un chat → emoji → stickers → Crear.'**
+  String get guideAndroid2;
+
+  /// No description provided for @guideAndroid3.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige el clip de Stikazo y envíalo.'**
+  String get guideAndroid3;
+
+  /// No description provided for @guideNoFeature.
+  ///
+  /// In es, this message translates to:
+  /// **'¿No ves la opción de crear stickers con video? WhatsApp la está activando de a poco. Mientras tanto, guarda el clip o usa el pack sin sonido.'**
+  String get guideNoFeature;
+
+  /// No description provided for @guideWhatsAppMissing.
+  ///
+  /// In es, this message translates to:
+  /// **'No encontramos WhatsApp en este teléfono.'**
+  String get guideWhatsAppMissing;
 
   /// No description provided for @errorPermissionDenied.
   ///
@@ -130,6 +526,18 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No encontramos WhatsApp en este teléfono.'**
   String get errorWhatsAppMissing;
+
+  /// No description provided for @errorEncoding.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos crear el video en este teléfono. Prueba con otro archivo.'**
+  String get errorEncoding;
+
+  /// No description provided for @errorPack.
+  ///
+  /// In es, this message translates to:
+  /// **'WhatsApp no aceptó el pack. Inténtalo de nuevo.'**
+  String get errorPack;
 
   /// No description provided for @errorUnknown.
   ///

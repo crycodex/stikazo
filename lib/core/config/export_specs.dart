@@ -43,11 +43,12 @@ abstract final class AnimatedWebpSpec {
   /// WhatsApp exige al menos 8 ms por frame (máx. 125 fps).
   static const Duration minFrameDuration = Duration(milliseconds: 8);
 
-  static const int initialFps = 15;
-  static const int minFps = 8;
+  /// Escalones de fps al reducir (el primero es el inicial).
+  static const List<int> fpsLadder = [15, 12, 10, 8];
   static const int initialQuality = 75;
   static const int minQuality = 30;
   static const int qualityStep = 10;
+  static const Duration durationStep = Duration(seconds: 1);
   static const Duration minDuration = Duration(seconds: 2);
 
   static const List<WebpReductionStep> reductionOrder = [
@@ -61,6 +62,7 @@ abstract final class AnimatedWebpSpec {
 abstract final class StaticWebpSpec {
   static const int size = 512;
   static const int maxBytes = 100 * 1024;
+  static const List<int> qualityLadder = [80, 70, 60, 50, 40, 30];
 }
 
 /// Pack de stickers de WhatsApp.

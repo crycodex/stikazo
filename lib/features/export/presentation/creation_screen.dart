@@ -1,0 +1,261 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gal/gal.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:stikazo/app/providers.dart';
+import 'package:stikazo/core/config/export_specs.dart';
+import 'package:stikazo/core/errors/app_failure.dart';
+import 'package:stikazo/core/errors/failure_message.dart';
+import 'package:stikazo/features/export/data/sticker_exporter.dart';
+import 'package:stikazo/features/library/domain/creation.dart';
+import 'package:stikazo/features/library/presentation/pack_card.dart';
+import 'package:stikazo/features/onboarding/presentation/whatsapp_guide.dart';
+import 'package:stikazo/l10n/gen/app_localizations.dart';
+import 'package:video_player/video_player.dart';
+
+/// Sticker terminado: vista previa, guardar, compartir, WhatsApp y pack.
+class CreationScreen extends ConsumerWidget {
+  const new({required this.id, this.result, super.key});
+
+  final String id;
+
+  /// Presente justo después de exportar (para avisos de reducción).
+  final ExportResult? result;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final creations = ref.watch(creationsProvider);
+    return switch (creations) {
+      AsyncData(:final value) => _body(
+        context,
+        ref,
+        value.where((c) => c.id == id).firstOrNull,
+        value,
+      ),
+      AsyncError(:final error) => Scaffold(
+        appBar: AppBar(),
+        body: Center(child: Text(failureMessage(l10n, error))),
+      ),
+      _ => const Scaffold(body: Center(child: CircularProgressIndicator())),
+    };
+  }
+
+  Widget _body(
+    BuildContext context,
+    WidgetRef ref,
+    Creation? creation,
+    List<Creation> all,
+  ) {
+    final l10n = AppLocalizations.of(context);
+    if (creation == null) {
+      return Scaffold(
+        appBar: AppBar(),
+        body: Center(child: Text(l10n.errorUnknown)),
+      );
+    }
+    return _CreationView(creation: creation, all: all, result: result);
+  }
+}
+
+class _CreationView extends ConsumerStatefulWidget {
+  const new({required this.creation, required this.all, this.result});
+
+  final Creation creation;
+  final List<Creation> all;
+  final ExportResult? result;
+
+  @override
+  ConsumerState<_CreationView> createState() => _CreationViewState();
+}
+
+class _CreationViewState extends ConsumerState<_CreationView> {
+  late final VideoPlayerController _video = VideoPlayerController.file(
+    File(widget.creation.mp4Path),
+  );
+
+  Creation get _c => widget.creation;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(
+      _video.initialize().then((_) async {
+        await _video.setLooping(true);
+        await _video.play();
+        if (mounted) setState(() {});
+      }),
+    );
+  }
+
+  @override
+  void dispose() {
+    unawaited(_video.dispose());
+    super.dispose();
+  }
+
+  void _snack(String text) =>
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+
+  Future<void> _guard(Future<void> Function() action) async {
+    final l10n = AppLocalizations.of(context);
+    try {
+      await action();
+    } on Object catch (e) {
+      _snack(failureMessage(l10n, e));
+    }
+  }
+
+  Future<void> _saveToGallery() => _guard(() async {
+    final l10n = AppLocalizations.of(context);
+    // Solo permiso de "agregar" (sin álbum): no pide leer toda la fototeca.
+    if (!await Gal.hasPermission() && !await Gal.requestPermission()) {
+      throw const PermissionDeniedFailure('photos');
+    }
+    await Gal.putVideo(_c.mp4Path);
+    _snack(l10n.creationSaved);
+  });
+
+  Future<void> _share() => _guard(() async {
+    await SharePlus.instance.share(
+      ShareParams(files: [XFile(_c.mp4Path, mimeType: 'video/mp4')]),
+    );
+  });
+
+  Future<void> _openWhatsApp() =>
+      _guard(() => ref.read(whatsAppServiceProvider).open());
+
+  Future<void> _delete() async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        content: Text(l10n.creationDeleteConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.creationDeleteNo),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.creationDeleteYes),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    await _video.pause();
+    final store = await ref.read(creationsStoreProvider.future);
+    await store.delete(_c);
+    ref.invalidate(creationsProvider);
+    if (mounted) context.go('/');
+  }
+
+  String _reductionText(AppLocalizations l10n, List<WebpReductionStep> steps) {
+    final names = steps.toSet().map(
+      (s) => switch (s) {
+        WebpReductionStep.fps => l10n.reductionFps,
+        WebpReductionStep.quality => l10n.reductionQuality,
+        WebpReductionStep.duration => l10n.reductionDuration,
+      },
+    );
+    return l10n.creationWebpReduced(names.join(', '));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final result = widget.result;
+    final reduction = result?.webpReduction;
+    final installed = ref.watch(whatsAppInstalledProvider).value;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(l10n.creationTitle),
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          onPressed: () => context.go('/'),
+        ),
+        actions: [
+          IconButton(
+            tooltip: l10n.creationDelete,
+            icon: const Icon(Icons.delete_outline),
+            onPressed: _delete,
+          ),
+        ],
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Center(
+            child: SizedBox.square(
+              dimension: 240,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: _video.value.isInitialized
+                    ? VideoPlayer(_video)
+                    : Image.file(File(_c.trayPath), fit: BoxFit.cover),
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            key: const Key('saveToGallery'),
+            onPressed: _saveToGallery,
+            icon: const Icon(Icons.download),
+            label: Text(l10n.creationSaveToGallery),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: _share,
+                  icon: const Icon(Icons.ios_share),
+                  label: Text(l10n.creationShare),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  key: const Key('openWhatsApp'),
+                  onPressed: installed == false ? null : _openWhatsApp,
+                  icon: const Icon(Icons.chat_outlined),
+                  label: Text(l10n.creationOpenWhatsApp),
+                ),
+              ),
+            ],
+          ),
+          if (result?.usedSoftwareEncoder ?? false) ...[
+            const SizedBox(height: 8),
+            Text(
+              l10n.creationSoftwareEncoder,
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
+          const SizedBox(height: 24),
+          WhatsAppGuide(whatsAppInstalled: installed),
+          const SizedBox(height: 24),
+          if (!_c.hasWebp)
+            Text(l10n.creationNoWebp, style: theme.textTheme.bodySmall)
+          else ...[
+            if (reduction != null && reduction.applied.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  _reductionText(l10n, reduction.applied),
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+            PackCard(creations: widget.all),
+          ],
+        ],
+      ),
+    );
+  }
+}

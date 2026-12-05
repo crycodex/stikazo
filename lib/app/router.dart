@@ -1,31 +1,38 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_ui/material_ui.dart';
-import 'package:stikazo/l10n/gen/app_localizations.dart';
+import 'package:stikazo/features/create/presentation/home_screen.dart';
+import 'package:stikazo/features/editor/domain/source_media.dart';
+import 'package:stikazo/features/editor/domain/sticker_project.dart';
+import 'package:stikazo/features/editor/presentation/editor_screen.dart';
+import 'package:stikazo/features/export/data/sticker_exporter.dart';
+import 'package:stikazo/features/export/presentation/creation_screen.dart';
+import 'package:stikazo/features/export/presentation/export_screen.dart';
 
-/// Rutas de la app. En Fase 0 solo existe una pantalla de marcador.
 final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     routes: [
+      GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
       GoRoute(
-        path: '/',
-        builder: (context, state) => const _PlaceholderHome(),
+        path: '/editor',
+        builder: (context, state) =>
+            EditorScreen(media: state.extra! as SourceMedia),
+      ),
+      GoRoute(
+        path: '/export',
+        builder: (context, state) =>
+            ExportScreen(project: state.extra! as StickerProject),
+      ),
+      GoRoute(
+        path: '/creation/:id',
+        builder: (context, state) => CreationScreen(
+          id: state.pathParameters['id']!,
+          result: state.extra is ExportResult
+              ? state.extra! as ExportResult
+              : null,
+        ),
       ),
     ],
   );
   ref.onDispose(router.dispose);
   return router;
 });
-
-class _PlaceholderHome extends StatelessWidget {
-  const new();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Scaffold(
-      appBar: AppBar(title: Text(l10n.appTitle)),
-      body: Center(child: Text(l10n.homePlaceholder)),
-    );
-  }
-}
