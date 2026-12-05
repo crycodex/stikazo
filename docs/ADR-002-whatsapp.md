@@ -42,6 +42,11 @@ Están en `export_specs.dart`. Fuentes: el README del injector y la API oficial.
 ## Consecuencias y riesgos
 
 - **Mantenedor único** con poca adopción (~850 descargas en 30 días). Mitigación: encapsular el paquete detrás de una interfaz `StickerPackExporter` en `features/export/data`, para poder cambiarlo o hacer un fork sin tocar el dominio.
+- **Hallazgo en Fase 0 (manifest del plugin 1.2.0):**
+  - Declara `android:name="io.flutter.app.FlutterApplication"`, una clase del embedding v1 que ya no existe. El merge fallaba. Lo resolvimos con `tools:replace="android:name"` en nuestro `<application>`, así que gana `${applicationName}`.
+  - También fuerza `android:allowBackup="false"`. Para el MVP lo aceptamos, porque las creaciones son locales y regenerables.
+  - Registra `.StickerContentProvider` con authority `${applicationId}.stickercontentprovider` y `readPermission="com.whatsapp.sticker.READ"`. Con nuestro ID queda `com.crycode.stikazo.stickercontentprovider`.
+  - Conviene reportar el `FlutterApplication` al mantenedor.
 - Hay que revisar en Fase 3 el **ContentProvider** de Android que trae el plugin: authority, permisos y que no choque con el `applicationId` `com.crycode.stikazo`.
 - Cómo detectamos que WhatsApp está instalado:
   - `url_launcher.canLaunchUrl('whatsapp://send')` en ambas plataformas.

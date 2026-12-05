@@ -1,16 +1,41 @@
-# stikazo
+# Stikazo
 
-A new Flutter project.
+Stikazo crea stickers con sonido para WhatsApp, y todo el procesamiento ocurre en el dispositivo.
 
-## Getting Started
+La app no inyecta audio en WhatsApp. Lo que hace es:
 
-This project is a starting point for a Flutter application.
+1. Produce un MP4 cuadrado (512×512, H.264 + AAC, de 5 o 10 s) listo para el editor nativo de *sound stickers* de WhatsApp.
+2. Como plan B, genera un pack de stickers WebP animados **sin sonido** usando la API oficial para terceros.
 
-A few resources to get you started if this is your first Flutter project:
+## Requisitos
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+- Flutter **3.50.2** (stable) / Dart 3.14
+- Android: minSdk 24, compileSdk 37 (lo exige `permission_handler_android` 13.x), Gradle 9.5, AGP 9.3.1, Kotlin 2.4.20
+- iOS: 15.0 o superior (Swift Package Manager)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Comandos
+
+```bash
+flutter pub get
+dart run build_runner build -d        # cuando haya código generado (Riverpod/Drift/Freezed)
+flutter analyze
+flutter test
+flutter run
+```
+
+## Estructura
+
+```
+lib/
+  app/        App, router (go_router) y tema M3 claro/oscuro
+  core/       config/export_specs.dart (límites de exportación), errors, ffmpeg, permissions, storage, platform
+  features/   create · editor · audio · export · library · onboarding, cada uno con data/domain/presentation
+  l10n/       app_es.arb (plantilla) y app_en.arb
+docs/         ADRs
+```
+
+## Decisiones
+
+- [ADR-001 · FFmpeg](docs/ADR-001-ffmpeg.md): `ffmpeg_kit_flutter_new_full` (LGPL), con H.264 por hardware y libwebp.
+- [ADR-002 · WhatsApp](docs/ADR-002-whatsapp.md): `whatsapp_stickers_injector`.
+- [ADR-003 · Persistencia](docs/ADR-003-persistencia.md): Drift.
