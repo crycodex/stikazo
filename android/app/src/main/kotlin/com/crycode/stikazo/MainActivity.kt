@@ -1,4 +1,4 @@
-package com.example.stikazo
+package com.crycode.stikazo
 
 import io.flutter.embedding.android.FlutterActivity
 

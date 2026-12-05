@@ -1,0 +1,12 @@
+{
+  "@@locale": "es",
+  "appTitle": "Stikazo",
+  "@appTitle": { "description": "Nombre visible de la app." },
+  "homePlaceholder": "Crea stickers con sonido para WhatsApp.",
+  "@homePlaceholder": { "description": "Texto temporal de la pantalla inicial (Fase 0)." },
+  "errorPermissionDenied": "Necesitamos permiso para continuar. Puedes darlo en Ajustes.",
+  "errorFileTooLong": "El archivo es demasiado largo. Elige uno más corto.",
+  "errorUnsupportedCodec": "No podemos leer este archivo. Prueba con otro formato.",
+  "errorWhatsAppMissing": "No encontramos WhatsApp en este teléfono.",
+  "errorUnknown": "Algo salió mal. Inténtalo de nuevo."
+}

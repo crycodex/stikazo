@@ -1,0 +1,10 @@
+{
+  "@@locale": "en",
+  "appTitle": "Stikazo",
+  "homePlaceholder": "Create WhatsApp stickers with sound.",
+  "errorPermissionDenied": "We need permission to continue. You can grant it in Settings.",
+  "errorFileTooLong": "This file is too long. Choose a shorter one.",
+  "errorUnsupportedCodec": "We can't read this file. Try another format.",
+  "errorWhatsAppMissing": "We couldn't find WhatsApp on this phone.",
+  "errorUnknown": "Something went wrong. Please try again."
+}
