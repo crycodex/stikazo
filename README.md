@@ -65,6 +65,7 @@ Pruebas: `flutter test`. Las que corren FFmpeg real (`test/core/ffmpeg/ffmpeg_de
 
 1. Crea la clave de subida **una sola vez** y guárdala fuera del repositorio, con copia de seguridad (si se pierde, no puedes actualizar la app):
    ```bash
+   mkdir -p ~/keys && chmod 700 ~/keys
    keytool -genkey -v -keystore ~/keys/stikazo-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
    ```
 2. Crea `android/key.properties` (ya está en `.gitignore`):
