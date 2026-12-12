@@ -202,5 +202,6 @@
   "moreAppsAllPlay": "See all on Google Play",
   "moreAppsAllAppStore": "See all on the App Store",
   "moreAppsError": "We couldn’t load the list. Check your connection.",
-  "moreAppsRetry": "Retry"
+  "moreAppsRetry": "Retry",
+  "settingsLicenses": "Open-source licences"
 }

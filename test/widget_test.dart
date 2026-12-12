@@ -16,6 +16,8 @@ void main() {
       ..physicalSize = const Size(800, 1600)
       ..devicePixelRatio = 1;
     addTearDown(tester.view.reset);
+    tester.platformDispatcher.localesTestValue = const [Locale('es', 'EC')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     final store = MemorySettingsStore(settings);
     await tester.pumpWidget(
       ProviderScope(
@@ -88,5 +90,29 @@ void main() {
     for (final label in ['Galería', 'Cámara', 'Foto', 'Texto']) {
       expect(find.text(label), findsOneWidget);
     }
+  });
+
+  testWidgets('con el teléfono en inglés, la app sale en inglés', (
+    tester,
+  ) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('en', 'US')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          creationsProvider.overrideWith((ref) async => const []),
+          whatsAppInstalledProvider.overrideWith((ref) async => false),
+          settingsStoreProvider.overrideWith(
+            (ref) async =>
+                MemorySettingsStore(const AppSettings(onboardingSeen: true)),
+          ),
+          packsStoreProvider.overrideWith((ref) async => MemoryPacksStore()),
+          developerAppsProvider.overrideWith((ref) async => const []),
+        ],
+        child: const StikazoApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Settings'), findsOneWidget);
   });
 }

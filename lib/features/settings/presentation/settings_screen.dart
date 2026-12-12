@@ -58,6 +58,20 @@ class SettingsScreen extends ConsumerWidget {
             title: Text(l10n.settingsIntro),
             onTap: () => context.push('/onboarding'),
           ),
+          ListTile(
+            key: const Key('licenses'),
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.description_outlined),
+            title: Text(l10n.settingsLicenses),
+            onTap: () => showLicensePage(
+              context: context,
+              applicationName: 'Stikazo',
+              applicationIcon: const Padding(
+                padding: EdgeInsets.all(12),
+                child: StikazoMark(size: 56),
+              ),
+            ),
+          ),
           const SizedBox(height: 24),
           const Card(
             child: Padding(

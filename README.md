@@ -10,7 +10,7 @@ La app no inyecta audio en WhatsApp. Lo que hace es:
 ## Requisitos
 
 - Flutter **3.50.2** (stable) / Dart 3.14
-- Android: minSdk 24, compileSdk 37 (lo exige `permission_handler_android` 13.x), Gradle 9.5, AGP 9.3.1, Kotlin 2.4.20
+- Android: minSdk 24, compileSdk 37, targetSdk 36, Gradle 9.5, AGP 9.3.1, Kotlin 2.4.20
 - iOS: 15.0 o superior (Swift Package Manager)
 
 ## Comandos

@@ -4,10 +4,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
-    <!-- Android 13+ (API 33): permisos de medios granulares -->
-    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
-    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <!-- Sin READ_MEDIA_*: image_picker usa el selector de fotos del sistema y
+         file_picker el selector de archivos (SAF). Google Play rechaza esos
+         permisos si la app no necesita acceso amplio a la galería. -->
     <!-- Android 12L y anteriores -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"

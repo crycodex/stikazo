@@ -13,12 +13,17 @@ class StikazoApp extends ConsumerWidget {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       theme: AppTheme.light,
+      debugShowCheckedModeBanner: false,
       darkTheme: AppTheme.dark,
       themeMode:
           ref.watch(settingsProvider).value?.themeMode ?? ThemeMode.system,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      locale: const Locale('es'),
+      // Idioma del teléfono si está traducido; si no, español.
+      localeResolutionCallback: (locale, supported) => supported.firstWhere(
+        (l) => l.languageCode == locale?.languageCode,
+        orElse: () => const Locale('es'),
+      ),
       routerConfig: ref.watch(routerProvider),
     );
   }

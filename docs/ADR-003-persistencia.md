@@ -30,3 +30,7 @@ Usar **Drift**.
 
 - Hay que correr `dart run build_runner build` al cambiar las tablas.
 - Para borrar una creación: primero se borran sus archivos y después la fila. Si falla a mitad de camino, se limpia en el siguiente arranque.
+
+## Actualización (2026-12-12)
+
+Antes de publicar se quitaron `drift`, `drift_flutter` y `drift_dev` del `pubspec.yaml`: todavía no se usaban y agregaban SQLite nativo al binario. Creaciones, packs y ajustes viven en JSON (`creations/*/meta.json`, `packs.json`, `settings.json`). Esta decisión sigue en pie para cuando la colección necesite consultas; al retomarla, volver a agregar las dependencias.

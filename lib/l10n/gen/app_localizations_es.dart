@@ -531,4 +531,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get moreAppsRetry => 'Reintentar';
+
+  @override
+  String get settingsLicenses => 'Licencias de código abierto';
 }

@@ -1018,6 +1018,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Reintentar'**
   String get moreAppsRetry;
+
+  /// No description provided for @settingsLicenses.
+  ///
+  /// In es, this message translates to:
+  /// **'Licencias de código abierto'**
+  String get settingsLicenses;
 }
 
 class _AppLocalizationsDelegate

@@ -528,4 +528,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moreAppsRetry => 'Retry';
+
+  @override
+  String get settingsLicenses => 'Open-source licences';
 }

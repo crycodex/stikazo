@@ -257,5 +257,6 @@
   "moreAppsAllPlay": "Ver todas en Google Play",
   "moreAppsAllAppStore": "Ver todas en el App Store",
   "moreAppsError": "No pudimos cargar la lista. Revisa tu conexión.",
-  "moreAppsRetry": "Reintentar"
+  "moreAppsRetry": "Reintentar",
+  "settingsLicenses": "Licencias de código abierto"
 }
