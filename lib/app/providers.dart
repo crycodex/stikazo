@@ -90,8 +90,11 @@ class PacksNotifier extends AsyncNotifier<List<StickerPack>> {
   Future<void> _mutate(
     List<StickerPack> Function(List<StickerPack> packs) change,
   ) async {
+    // Espera a build(): si packs.json aún no existe, ahí se migran los
+    // stickers anteriores. Sin esto, el primer sticker creado tras actualizar
+    // crearía packs.json sin ellos y la migración no correría nunca.
+    final current = await future;
     final store = await ref.read(packsStoreProvider.future);
-    final current = await store.load() ?? state.value ?? const [];
     final next = change(current);
     await store.save(next);
     state = AsyncData(next);
