@@ -51,20 +51,16 @@
   "creationSoftwareEncoder": "Your phone rejected the fast encoder; we used a slower one.",
   "packTitle": "WhatsApp pack with sound",
   "packBody": "Your stickers play their sound when tapped on WhatsApp 2.26.48 or later. Older versions add them without sound.",
-  "packAnimatedCount": "Animated: {count}",
-  "packStaticCount": "Static: {count}",
   "packNeedMore": "WhatsApp needs at least {min} stickers per pack. {missing} to go.",
-  "packSendAnimated": "Send animated pack",
-  "packSendStatic": "Send static pack",
   "packSent": "Done. Check WhatsApp to confirm the pack.",
   "creationNoWebp": "This sticker didn't fit in 500 KB, so it can't join the silent pack. The MP4 is ready.",
   "guideTitle": "How to use it in WhatsApp",
   "guideIntro": "The simplest way: send your stickers as a pack. They play when tapped.",
-  "guideIos1": "Create at least 3 stickers (animated ones go in one pack, image ones in another).",
-  "guideIos2": "Tap \"Send animated pack\" and confirm in WhatsApp.",
+  "guideIos1": "Make at least 3 stickers: they’re grouped into a pack automatically (animated and image stickers go in separate packs).",
+  "guideIos2": "In “Packs”, open the pack and tap “Add to WhatsApp”.",
   "guideIos3": "In a chat, tap the sticker: it plays.",
-  "guideAndroid1": "Create at least 3 stickers (animated ones go in one pack, image ones in another).",
-  "guideAndroid2": "Tap \"Send animated pack\" and confirm in WhatsApp.",
+  "guideAndroid1": "Make at least 3 stickers: they’re grouped into a pack automatically (animated and image stickers go in separate packs).",
+  "guideAndroid2": "In “Packs”, open the pack and tap “Add to WhatsApp”.",
   "guideAndroid3": "In a chat, tap the sticker: it plays.",
   "guideNoFeature": "No sound? Update WhatsApp to 2.26.48 or later and send the pack again.",
   "guideWhatsAppMissing": "We couldn't find WhatsApp on this phone.",
@@ -78,5 +74,127 @@
   "errorPackNotEnough": "WhatsApp needs at least 3 valid stickers per pack.",
   "errorPackAlreadyAdded": "This pack is already in your WhatsApp. Create a new sticker to send an updated one.",
   "errorPackCancelled": "The pack wasn't added.",
-  "errorPackInvalid": "One of the stickers or its sound doesn't meet WhatsApp's limits. Delete it and try again."
+  "errorPackInvalid": "One of the stickers or its sound doesn't meet WhatsApp's limits. Delete it and try again.",
+  "navStickers": "Stickers",
+  "navPacks": "Packs",
+  "navSettings": "Settings",
+  "createTitle": "Create sticker",
+  "createPhoto": "Photo",
+  "createPhotoHint": "Take a photo",
+  "createText": "Text",
+  "createTextHint": "Just words on a colour",
+  "textBackgroundTitle": "Pick a background",
+  "textBackgroundTransparent": "Transparent",
+  "homeEmptyTitle": "Your collection is empty",
+  "filterAll": "All",
+  "filterSound": "With sound",
+  "filterAnimated": "Animated",
+  "filterStatic": "Static",
+  "filterEmpty": "No stickers match this filter.",
+  "selectionCount": "{count} selected",
+  "@selectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectionDelete": "Delete",
+  "selectionAddToPack": "Add to pack",
+  "selectionShare": "Share",
+  "selectionClear": "Clear selection",
+  "deleteManyConfirm": "Delete {count} stickers? This can’t be undone.",
+  "@deleteManyConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorText": "Text",
+  "editorTextHint": "Type something (optional)",
+  "editorTextColor": "Colour",
+  "editorTextPosition": "Position",
+  "positionTop": "Top",
+  "positionCenter": "Centre",
+  "positionBottom": "Bottom",
+  "editorTextSize": "Size",
+  "packsEmpty": "No packs yet. Create one and add your stickers.",
+  "packsNew": "New pack",
+  "packNameLabel": "Pack name",
+  "packTypeAnimated": "Animated",
+  "packTypeStatic": "Static",
+  "packTypeHint": "WhatsApp doesn’t mix animated and static stickers in one pack.",
+  "packCreate": "Create",
+  "cancel": "Cancel",
+  "save": "Save",
+  "packRename": "Rename",
+  "packDelete": "Delete pack",
+  "packDeleteConfirm": "Delete the pack “{name}”? The stickers stay in your collection.",
+  "@packDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "packStickerCount": "{count, plural, =1{1 sticker} other{{count} stickers}}",
+  "@packStickerCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "packReady": "Ready for WhatsApp",
+  "packFull": "Pack full (max {max})",
+  "@packFull": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "packAddStickers": "Add stickers",
+  "packAddToWhatsApp": "Add to WhatsApp",
+  "packSetCover": "Use as cover",
+  "packRemoveSticker": "Remove from pack",
+  "packEmptyDetail": "This pack is empty. Add stickers from your collection.",
+  "packPickerTitle": "Choose stickers",
+  "packPickerNone": "You have no stickers that fit this pack.",
+  "packPickerAdd": "Add ({count})",
+  "@packPickerAdd": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addToPackTitle": "Add to pack",
+  "addToPackDone": "Added to “{name}”.",
+  "@addToPackDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addToPackIncompatible": "None of these stickers fit that pack.",
+  "creationInPacks": "In your packs",
+  "creationNotInPacks": "Not in any pack yet.",
+  "settingsTheme": "Theme",
+  "themeSystem": "Automatic",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsIntro": "Show the intro",
+  "settingsAbout": "Stickers with sound, made on your phone. Nothing leaves your device.",
+  "onboarding1Title": "Make stickers in seconds",
+  "onboarding1Body": "Use a video, a GIF, a photo or just text.",
+  "onboarding2Title": "Give them sound",
+  "onboarding2Body": "Original audio, a song or your voice. They play when tapped in WhatsApp.",
+  "onboarding3Title": "Build your packs",
+  "onboarding3Body": "Group your stickers and add them to WhatsApp in one tap.",
+  "onboardingNext": "Next",
+  "onboardingStart": "Get started",
+  "onboardingSkip": "Skip"
 }

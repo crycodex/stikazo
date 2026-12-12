@@ -179,25 +179,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Tus stickers suenan al tocarlos en WhatsApp 2.26.48 o superior. En versiones anteriores llegan sin sonido.';
 
   @override
-  String packAnimatedCount(int count) {
-    return 'Animados: $count';
-  }
-
-  @override
-  String packStaticCount(int count) {
-    return 'Estáticos: $count';
-  }
-
-  @override
   String packNeedMore(int min, int missing) {
     return 'WhatsApp pide al menos $min stickers por pack. Te faltan $missing.';
   }
-
-  @override
-  String get packSendAnimated => 'Enviar pack animado';
-
-  @override
-  String get packSendStatic => 'Enviar pack estático';
 
   @override
   String get packSent => 'Listo. Revisa WhatsApp para confirmar el pack.';
@@ -215,21 +199,22 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guideIos1 =>
-      'Crea al menos 3 stickers (los animados van en un pack y los de imagen en otro).';
+      'Crea al menos 3 stickers: se agrupan solos en un pack (los animados y los de imagen van en packs distintos).';
 
   @override
-  String get guideIos2 => 'Toca «Enviar pack animado» y confirma en WhatsApp.';
+  String get guideIos2 =>
+      'En «Packs», abre el pack y toca «Agregar a WhatsApp».';
 
   @override
   String get guideIos3 => 'En un chat, toca el sticker: suena.';
 
   @override
   String get guideAndroid1 =>
-      'Crea al menos 3 stickers (los animados van en un pack y los de imagen en otro).';
+      'Crea al menos 3 stickers: se agrupan solos en un pack (los animados y los de imagen van en packs distintos).';
 
   @override
   String get guideAndroid2 =>
-      'Toca «Enviar pack animado» y confirma en WhatsApp.';
+      'En «Packs», abre el pack y toca «Agregar a WhatsApp».';
 
   @override
   String get guideAndroid3 => 'En un chat, toca el sticker: suena.';
@@ -282,4 +267,250 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get errorPackInvalid =>
       'Uno de los stickers o su sonido no cumple los límites de WhatsApp. Bórralo y vuelve a intentar.';
+
+  @override
+  String get navStickers => 'Stickers';
+
+  @override
+  String get navPacks => 'Packs';
+
+  @override
+  String get navSettings => 'Ajustes';
+
+  @override
+  String get createTitle => 'Crear sticker';
+
+  @override
+  String get createPhoto => 'Foto';
+
+  @override
+  String get createPhotoHint => 'Toma una foto';
+
+  @override
+  String get createText => 'Texto';
+
+  @override
+  String get createTextHint => 'Solo letras, con fondo de color';
+
+  @override
+  String get textBackgroundTitle => 'Elige un fondo';
+
+  @override
+  String get textBackgroundTransparent => 'Transparente';
+
+  @override
+  String get homeEmptyTitle => 'Tu colección está vacía';
+
+  @override
+  String get filterAll => 'Todos';
+
+  @override
+  String get filterSound => 'Con sonido';
+
+  @override
+  String get filterAnimated => 'Animados';
+
+  @override
+  String get filterStatic => 'Estáticos';
+
+  @override
+  String get filterEmpty => 'No hay stickers con este filtro.';
+
+  @override
+  String selectionCount(int count) {
+    return '$count seleccionados';
+  }
+
+  @override
+  String get selectionDelete => 'Borrar';
+
+  @override
+  String get selectionAddToPack => 'Agregar a pack';
+
+  @override
+  String get selectionShare => 'Compartir';
+
+  @override
+  String get selectionClear => 'Cancelar selección';
+
+  @override
+  String deleteManyConfirm(int count) {
+    return '¿Borrar $count stickers? No se puede deshacer.';
+  }
+
+  @override
+  String get editorText => 'Texto';
+
+  @override
+  String get editorTextHint => 'Escribe algo (opcional)';
+
+  @override
+  String get editorTextColor => 'Color';
+
+  @override
+  String get editorTextPosition => 'Posición';
+
+  @override
+  String get positionTop => 'Arriba';
+
+  @override
+  String get positionCenter => 'Centro';
+
+  @override
+  String get positionBottom => 'Abajo';
+
+  @override
+  String get editorTextSize => 'Tamaño';
+
+  @override
+  String get packsEmpty =>
+      'Aún no tienes packs. Crea uno y agrega tus stickers.';
+
+  @override
+  String get packsNew => 'Nuevo pack';
+
+  @override
+  String get packNameLabel => 'Nombre del pack';
+
+  @override
+  String get packTypeAnimated => 'Animado';
+
+  @override
+  String get packTypeStatic => 'Estático';
+
+  @override
+  String get packTypeHint =>
+      'WhatsApp no mezcla stickers animados y estáticos en un mismo pack.';
+
+  @override
+  String get packCreate => 'Crear';
+
+  @override
+  String get cancel => 'Cancelar';
+
+  @override
+  String get save => 'Guardar';
+
+  @override
+  String get packRename => 'Renombrar';
+
+  @override
+  String get packDelete => 'Borrar pack';
+
+  @override
+  String packDeleteConfirm(String name) {
+    return '¿Borrar el pack «$name»? Los stickers se quedan en tu colección.';
+  }
+
+  @override
+  String packStickerCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stickers',
+      one: '1 sticker',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get packReady => 'Listo para WhatsApp';
+
+  @override
+  String packFull(int max) {
+    return 'Pack lleno (máximo $max)';
+  }
+
+  @override
+  String get packAddStickers => 'Agregar stickers';
+
+  @override
+  String get packAddToWhatsApp => 'Agregar a WhatsApp';
+
+  @override
+  String get packSetCover => 'Usar como portada';
+
+  @override
+  String get packRemoveSticker => 'Quitar del pack';
+
+  @override
+  String get packEmptyDetail =>
+      'Este pack está vacío. Agrega stickers de tu colección.';
+
+  @override
+  String get packPickerTitle => 'Elige stickers';
+
+  @override
+  String get packPickerNone => 'No tienes stickers compatibles con este pack.';
+
+  @override
+  String packPickerAdd(int count) {
+    return 'Agregar ($count)';
+  }
+
+  @override
+  String get addToPackTitle => 'Agregar a pack';
+
+  @override
+  String addToPackDone(String name) {
+    return 'Agregado a «$name».';
+  }
+
+  @override
+  String get addToPackIncompatible =>
+      'Ninguno de estos stickers entra en ese pack.';
+
+  @override
+  String get creationInPacks => 'En tus packs';
+
+  @override
+  String get creationNotInPacks => 'Todavía no está en ningún pack.';
+
+  @override
+  String get settingsTheme => 'Tema';
+
+  @override
+  String get themeSystem => 'Automático';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Oscuro';
+
+  @override
+  String get settingsIntro => 'Ver la introducción';
+
+  @override
+  String get settingsAbout =>
+      'Stickers con sonido, hechos en tu teléfono. Nada sale del dispositivo.';
+
+  @override
+  String get onboarding1Title => 'Crea stickers en segundos';
+
+  @override
+  String get onboarding1Body => 'Usa un video, un GIF, una foto o solo texto.';
+
+  @override
+  String get onboarding2Title => 'Ponles sonido';
+
+  @override
+  String get onboarding2Body =>
+      'Audio original, una canción o tu voz. Suenan al tocarlos en WhatsApp.';
+
+  @override
+  String get onboarding3Title => 'Arma tus packs';
+
+  @override
+  String get onboarding3Body =>
+      'Agrupa tus stickers y agrégalos a WhatsApp con un toque.';
+
+  @override
+  String get onboardingNext => 'Siguiente';
+
+  @override
+  String get onboardingStart => 'Empezar';
+
+  @override
+  String get onboardingSkip => 'Saltar';
 }

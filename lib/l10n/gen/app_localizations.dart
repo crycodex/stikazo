@@ -401,35 +401,11 @@ abstract class AppLocalizations {
   /// **'Tus stickers suenan al tocarlos en WhatsApp 2.26.48 o superior. En versiones anteriores llegan sin sonido.'**
   String get packBody;
 
-  /// No description provided for @packAnimatedCount.
-  ///
-  /// In es, this message translates to:
-  /// **'Animados: {count}'**
-  String packAnimatedCount(int count);
-
-  /// No description provided for @packStaticCount.
-  ///
-  /// In es, this message translates to:
-  /// **'Estáticos: {count}'**
-  String packStaticCount(int count);
-
   /// No description provided for @packNeedMore.
   ///
   /// In es, this message translates to:
   /// **'WhatsApp pide al menos {min} stickers por pack. Te faltan {missing}.'**
   String packNeedMore(int min, int missing);
-
-  /// No description provided for @packSendAnimated.
-  ///
-  /// In es, this message translates to:
-  /// **'Enviar pack animado'**
-  String get packSendAnimated;
-
-  /// No description provided for @packSendStatic.
-  ///
-  /// In es, this message translates to:
-  /// **'Enviar pack estático'**
-  String get packSendStatic;
 
   /// No description provided for @packSent.
   ///
@@ -458,13 +434,13 @@ abstract class AppLocalizations {
   /// No description provided for @guideIos1.
   ///
   /// In es, this message translates to:
-  /// **'Crea al menos 3 stickers (los animados van en un pack y los de imagen en otro).'**
+  /// **'Crea al menos 3 stickers: se agrupan solos en un pack (los animados y los de imagen van en packs distintos).'**
   String get guideIos1;
 
   /// No description provided for @guideIos2.
   ///
   /// In es, this message translates to:
-  /// **'Toca «Enviar pack animado» y confirma en WhatsApp.'**
+  /// **'En «Packs», abre el pack y toca «Agregar a WhatsApp».'**
   String get guideIos2;
 
   /// No description provided for @guideIos3.
@@ -476,13 +452,13 @@ abstract class AppLocalizations {
   /// No description provided for @guideAndroid1.
   ///
   /// In es, this message translates to:
-  /// **'Crea al menos 3 stickers (los animados van en un pack y los de imagen en otro).'**
+  /// **'Crea al menos 3 stickers: se agrupan solos en un pack (los animados y los de imagen van en packs distintos).'**
   String get guideAndroid1;
 
   /// No description provided for @guideAndroid2.
   ///
   /// In es, this message translates to:
-  /// **'Toca «Enviar pack animado» y confirma en WhatsApp.'**
+  /// **'En «Packs», abre el pack y toca «Agregar a WhatsApp».'**
   String get guideAndroid2;
 
   /// No description provided for @guideAndroid3.
@@ -568,6 +544,444 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Uno de los stickers o su sonido no cumple los límites de WhatsApp. Bórralo y vuelve a intentar.'**
   String get errorPackInvalid;
+
+  /// No description provided for @navStickers.
+  ///
+  /// In es, this message translates to:
+  /// **'Stickers'**
+  String get navStickers;
+
+  /// No description provided for @navPacks.
+  ///
+  /// In es, this message translates to:
+  /// **'Packs'**
+  String get navPacks;
+
+  /// No description provided for @navSettings.
+  ///
+  /// In es, this message translates to:
+  /// **'Ajustes'**
+  String get navSettings;
+
+  /// No description provided for @createTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear sticker'**
+  String get createTitle;
+
+  /// No description provided for @createPhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Foto'**
+  String get createPhoto;
+
+  /// No description provided for @createPhotoHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Toma una foto'**
+  String get createPhotoHint;
+
+  /// No description provided for @createText.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto'**
+  String get createText;
+
+  /// No description provided for @createTextHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo letras, con fondo de color'**
+  String get createTextHint;
+
+  /// No description provided for @textBackgroundTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige un fondo'**
+  String get textBackgroundTitle;
+
+  /// No description provided for @textBackgroundTransparent.
+  ///
+  /// In es, this message translates to:
+  /// **'Transparente'**
+  String get textBackgroundTransparent;
+
+  /// No description provided for @homeEmptyTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu colección está vacía'**
+  String get homeEmptyTitle;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Todos'**
+  String get filterAll;
+
+  /// No description provided for @filterSound.
+  ///
+  /// In es, this message translates to:
+  /// **'Con sonido'**
+  String get filterSound;
+
+  /// No description provided for @filterAnimated.
+  ///
+  /// In es, this message translates to:
+  /// **'Animados'**
+  String get filterAnimated;
+
+  /// No description provided for @filterStatic.
+  ///
+  /// In es, this message translates to:
+  /// **'Estáticos'**
+  String get filterStatic;
+
+  /// No description provided for @filterEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'No hay stickers con este filtro.'**
+  String get filterEmpty;
+
+  /// No description provided for @selectionCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count} seleccionados'**
+  String selectionCount(int count);
+
+  /// No description provided for @selectionDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar'**
+  String get selectionDelete;
+
+  /// No description provided for @selectionAddToPack.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar a pack'**
+  String get selectionAddToPack;
+
+  /// No description provided for @selectionShare.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir'**
+  String get selectionShare;
+
+  /// No description provided for @selectionClear.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar selección'**
+  String get selectionClear;
+
+  /// No description provided for @deleteManyConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar {count} stickers? No se puede deshacer.'**
+  String deleteManyConfirm(int count);
+
+  /// No description provided for @editorText.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto'**
+  String get editorText;
+
+  /// No description provided for @editorTextHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe algo (opcional)'**
+  String get editorTextHint;
+
+  /// No description provided for @editorTextColor.
+  ///
+  /// In es, this message translates to:
+  /// **'Color'**
+  String get editorTextColor;
+
+  /// No description provided for @editorTextPosition.
+  ///
+  /// In es, this message translates to:
+  /// **'Posición'**
+  String get editorTextPosition;
+
+  /// No description provided for @positionTop.
+  ///
+  /// In es, this message translates to:
+  /// **'Arriba'**
+  String get positionTop;
+
+  /// No description provided for @positionCenter.
+  ///
+  /// In es, this message translates to:
+  /// **'Centro'**
+  String get positionCenter;
+
+  /// No description provided for @positionBottom.
+  ///
+  /// In es, this message translates to:
+  /// **'Abajo'**
+  String get positionBottom;
+
+  /// No description provided for @editorTextSize.
+  ///
+  /// In es, this message translates to:
+  /// **'Tamaño'**
+  String get editorTextSize;
+
+  /// No description provided for @packsEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Aún no tienes packs. Crea uno y agrega tus stickers.'**
+  String get packsEmpty;
+
+  /// No description provided for @packsNew.
+  ///
+  /// In es, this message translates to:
+  /// **'Nuevo pack'**
+  String get packsNew;
+
+  /// No description provided for @packNameLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del pack'**
+  String get packNameLabel;
+
+  /// No description provided for @packTypeAnimated.
+  ///
+  /// In es, this message translates to:
+  /// **'Animado'**
+  String get packTypeAnimated;
+
+  /// No description provided for @packTypeStatic.
+  ///
+  /// In es, this message translates to:
+  /// **'Estático'**
+  String get packTypeStatic;
+
+  /// No description provided for @packTypeHint.
+  ///
+  /// In es, this message translates to:
+  /// **'WhatsApp no mezcla stickers animados y estáticos en un mismo pack.'**
+  String get packTypeHint;
+
+  /// No description provided for @packCreate.
+  ///
+  /// In es, this message translates to:
+  /// **'Crear'**
+  String get packCreate;
+
+  /// No description provided for @cancel.
+  ///
+  /// In es, this message translates to:
+  /// **'Cancelar'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In es, this message translates to:
+  /// **'Guardar'**
+  String get save;
+
+  /// No description provided for @packRename.
+  ///
+  /// In es, this message translates to:
+  /// **'Renombrar'**
+  String get packRename;
+
+  /// No description provided for @packDelete.
+  ///
+  /// In es, this message translates to:
+  /// **'Borrar pack'**
+  String get packDelete;
+
+  /// No description provided for @packDeleteConfirm.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Borrar el pack «{name}»? Los stickers se quedan en tu colección.'**
+  String packDeleteConfirm(String name);
+
+  /// No description provided for @packStickerCount.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 sticker} other{{count} stickers}}'**
+  String packStickerCount(int count);
+
+  /// No description provided for @packReady.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo para WhatsApp'**
+  String get packReady;
+
+  /// No description provided for @packFull.
+  ///
+  /// In es, this message translates to:
+  /// **'Pack lleno (máximo {max})'**
+  String packFull(int max);
+
+  /// No description provided for @packAddStickers.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar stickers'**
+  String get packAddStickers;
+
+  /// No description provided for @packAddToWhatsApp.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar a WhatsApp'**
+  String get packAddToWhatsApp;
+
+  /// No description provided for @packSetCover.
+  ///
+  /// In es, this message translates to:
+  /// **'Usar como portada'**
+  String get packSetCover;
+
+  /// No description provided for @packRemoveSticker.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar del pack'**
+  String get packRemoveSticker;
+
+  /// No description provided for @packEmptyDetail.
+  ///
+  /// In es, this message translates to:
+  /// **'Este pack está vacío. Agrega stickers de tu colección.'**
+  String get packEmptyDetail;
+
+  /// No description provided for @packPickerTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige stickers'**
+  String get packPickerTitle;
+
+  /// No description provided for @packPickerNone.
+  ///
+  /// In es, this message translates to:
+  /// **'No tienes stickers compatibles con este pack.'**
+  String get packPickerNone;
+
+  /// No description provided for @packPickerAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar ({count})'**
+  String packPickerAdd(int count);
+
+  /// No description provided for @addToPackTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregar a pack'**
+  String get addToPackTitle;
+
+  /// No description provided for @addToPackDone.
+  ///
+  /// In es, this message translates to:
+  /// **'Agregado a «{name}».'**
+  String addToPackDone(String name);
+
+  /// No description provided for @addToPackIncompatible.
+  ///
+  /// In es, this message translates to:
+  /// **'Ninguno de estos stickers entra en ese pack.'**
+  String get addToPackIncompatible;
+
+  /// No description provided for @creationInPacks.
+  ///
+  /// In es, this message translates to:
+  /// **'En tus packs'**
+  String get creationInPacks;
+
+  /// No description provided for @creationNotInPacks.
+  ///
+  /// In es, this message translates to:
+  /// **'Todavía no está en ningún pack.'**
+  String get creationNotInPacks;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In es, this message translates to:
+  /// **'Tema'**
+  String get settingsTheme;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In es, this message translates to:
+  /// **'Automático'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In es, this message translates to:
+  /// **'Claro'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In es, this message translates to:
+  /// **'Oscuro'**
+  String get themeDark;
+
+  /// No description provided for @settingsIntro.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver la introducción'**
+  String get settingsIntro;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In es, this message translates to:
+  /// **'Stickers con sonido, hechos en tu teléfono. Nada sale del dispositivo.'**
+  String get settingsAbout;
+
+  /// No description provided for @onboarding1Title.
+  ///
+  /// In es, this message translates to:
+  /// **'Crea stickers en segundos'**
+  String get onboarding1Title;
+
+  /// No description provided for @onboarding1Body.
+  ///
+  /// In es, this message translates to:
+  /// **'Usa un video, un GIF, una foto o solo texto.'**
+  String get onboarding1Body;
+
+  /// No description provided for @onboarding2Title.
+  ///
+  /// In es, this message translates to:
+  /// **'Ponles sonido'**
+  String get onboarding2Title;
+
+  /// No description provided for @onboarding2Body.
+  ///
+  /// In es, this message translates to:
+  /// **'Audio original, una canción o tu voz. Suenan al tocarlos en WhatsApp.'**
+  String get onboarding2Body;
+
+  /// No description provided for @onboarding3Title.
+  ///
+  /// In es, this message translates to:
+  /// **'Arma tus packs'**
+  String get onboarding3Title;
+
+  /// No description provided for @onboarding3Body.
+  ///
+  /// In es, this message translates to:
+  /// **'Agrupa tus stickers y agrégalos a WhatsApp con un toque.'**
+  String get onboarding3Body;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In es, this message translates to:
+  /// **'Saltar'**
+  String get onboardingSkip;
 }
 
 class _AppLocalizationsDelegate

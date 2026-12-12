@@ -96,22 +96,6 @@
   "creationSoftwareEncoder": "Tu teléfono no aceptó el codificador rápido; usamos uno más lento.",
   "packTitle": "Pack de WhatsApp con sonido",
   "packBody": "Tus stickers suenan al tocarlos en WhatsApp 2.26.48 o superior. En versiones anteriores llegan sin sonido.",
-  "packAnimatedCount": "Animados: {count}",
-  "@packAnimatedCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "packStaticCount": "Estáticos: {count}",
-  "@packStaticCount": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "packNeedMore": "WhatsApp pide al menos {min} stickers por pack. Te faltan {missing}.",
   "@packNeedMore": {
     "placeholders": {
@@ -123,17 +107,15 @@
       }
     }
   },
-  "packSendAnimated": "Enviar pack animado",
-  "packSendStatic": "Enviar pack estático",
   "packSent": "Listo. Revisa WhatsApp para confirmar el pack.",
   "creationNoWebp": "Este sticker no cupo en 500 KB, así que no entra en el pack sin sonido. El MP4 sí está listo.",
   "guideTitle": "Cómo usarlo en WhatsApp",
   "guideIntro": "La forma más simple: envía tus stickers como pack. Suenan al tocarlos.",
-  "guideIos1": "Crea al menos 3 stickers (los animados van en un pack y los de imagen en otro).",
-  "guideIos2": "Toca «Enviar pack animado» y confirma en WhatsApp.",
+  "guideIos1": "Crea al menos 3 stickers: se agrupan solos en un pack (los animados y los de imagen van en packs distintos).",
+  "guideIos2": "En «Packs», abre el pack y toca «Agregar a WhatsApp».",
   "guideIos3": "En un chat, toca el sticker: suena.",
-  "guideAndroid1": "Crea al menos 3 stickers (los animados van en un pack y los de imagen en otro).",
-  "guideAndroid2": "Toca «Enviar pack animado» y confirma en WhatsApp.",
+  "guideAndroid1": "Crea al menos 3 stickers: se agrupan solos en un pack (los animados y los de imagen van en packs distintos).",
+  "guideAndroid2": "En «Packs», abre el pack y toca «Agregar a WhatsApp».",
   "guideAndroid3": "En un chat, toca el sticker: suena.",
   "guideNoFeature": "¿Llegan sin sonido? Actualiza WhatsApp a la versión 2.26.48 o superior y vuelve a enviar el pack.",
   "guideWhatsAppMissing": "No encontramos WhatsApp en este teléfono.",
@@ -147,5 +129,127 @@
   "errorPackNotEnough": "WhatsApp pide al menos 3 stickers válidos por pack.",
   "errorPackAlreadyAdded": "Este pack ya está en tu WhatsApp. Crea un sticker nuevo para enviar uno actualizado.",
   "errorPackCancelled": "No se agregó el pack.",
-  "errorPackInvalid": "Uno de los stickers o su sonido no cumple los límites de WhatsApp. Bórralo y vuelve a intentar."
+  "errorPackInvalid": "Uno de los stickers o su sonido no cumple los límites de WhatsApp. Bórralo y vuelve a intentar.",
+  "navStickers": "Stickers",
+  "navPacks": "Packs",
+  "navSettings": "Ajustes",
+  "createTitle": "Crear sticker",
+  "createPhoto": "Foto",
+  "createPhotoHint": "Toma una foto",
+  "createText": "Texto",
+  "createTextHint": "Solo letras, con fondo de color",
+  "textBackgroundTitle": "Elige un fondo",
+  "textBackgroundTransparent": "Transparente",
+  "homeEmptyTitle": "Tu colección está vacía",
+  "filterAll": "Todos",
+  "filterSound": "Con sonido",
+  "filterAnimated": "Animados",
+  "filterStatic": "Estáticos",
+  "filterEmpty": "No hay stickers con este filtro.",
+  "selectionCount": "{count} seleccionados",
+  "@selectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectionDelete": "Borrar",
+  "selectionAddToPack": "Agregar a pack",
+  "selectionShare": "Compartir",
+  "selectionClear": "Cancelar selección",
+  "deleteManyConfirm": "¿Borrar {count} stickers? No se puede deshacer.",
+  "@deleteManyConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "editorText": "Texto",
+  "editorTextHint": "Escribe algo (opcional)",
+  "editorTextColor": "Color",
+  "editorTextPosition": "Posición",
+  "positionTop": "Arriba",
+  "positionCenter": "Centro",
+  "positionBottom": "Abajo",
+  "editorTextSize": "Tamaño",
+  "packsEmpty": "Aún no tienes packs. Crea uno y agrega tus stickers.",
+  "packsNew": "Nuevo pack",
+  "packNameLabel": "Nombre del pack",
+  "packTypeAnimated": "Animado",
+  "packTypeStatic": "Estático",
+  "packTypeHint": "WhatsApp no mezcla stickers animados y estáticos en un mismo pack.",
+  "packCreate": "Crear",
+  "cancel": "Cancelar",
+  "save": "Guardar",
+  "packRename": "Renombrar",
+  "packDelete": "Borrar pack",
+  "packDeleteConfirm": "¿Borrar el pack «{name}»? Los stickers se quedan en tu colección.",
+  "@packDeleteConfirm": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "packStickerCount": "{count, plural, =1{1 sticker} other{{count} stickers}}",
+  "@packStickerCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "packReady": "Listo para WhatsApp",
+  "packFull": "Pack lleno (máximo {max})",
+  "@packFull": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "packAddStickers": "Agregar stickers",
+  "packAddToWhatsApp": "Agregar a WhatsApp",
+  "packSetCover": "Usar como portada",
+  "packRemoveSticker": "Quitar del pack",
+  "packEmptyDetail": "Este pack está vacío. Agrega stickers de tu colección.",
+  "packPickerTitle": "Elige stickers",
+  "packPickerNone": "No tienes stickers compatibles con este pack.",
+  "packPickerAdd": "Agregar ({count})",
+  "@packPickerAdd": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addToPackTitle": "Agregar a pack",
+  "addToPackDone": "Agregado a «{name}».",
+  "@addToPackDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "addToPackIncompatible": "Ninguno de estos stickers entra en ese pack.",
+  "creationInPacks": "En tus packs",
+  "creationNotInPacks": "Todavía no está en ningún pack.",
+  "settingsTheme": "Tema",
+  "themeSystem": "Automático",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro",
+  "settingsIntro": "Ver la introducción",
+  "settingsAbout": "Stickers con sonido, hechos en tu teléfono. Nada sale del dispositivo.",
+  "onboarding1Title": "Crea stickers en segundos",
+  "onboarding1Body": "Usa un video, un GIF, una foto o solo texto.",
+  "onboarding2Title": "Ponles sonido",
+  "onboarding2Body": "Audio original, una canción o tu voz. Suenan al tocarlos en WhatsApp.",
+  "onboarding3Title": "Arma tus packs",
+  "onboarding3Body": "Agrupa tus stickers y agrégalos a WhatsApp con un toque.",
+  "onboardingNext": "Siguiente",
+  "onboardingStart": "Empezar",
+  "onboardingSkip": "Saltar"
 }
