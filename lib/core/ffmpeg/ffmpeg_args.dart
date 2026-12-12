@@ -219,7 +219,8 @@ abstract final class FfmpegArgs {
         overlayStep(p, input: 'base', output: 'ov1'),
         '[ov1]format=yuva420p[v]',
       ].join(';'),
-      '-map', '[v]',
+      '-map',
+      '[v]',
     ],
     '-frames:v', '1',
     ...stripMetadata,
@@ -272,6 +273,7 @@ abstract final class FfmpegArgs {
   /// Ícono de bandeja PNG 96×96 desde el primer frame de la ventana.
   static List<String> trayPng(StickerProject p, {required String output}) {
     const size = StickerPackSpec.trayIconSize;
+    final scaled = '${p.crop.toFilter()},scale=$size:$size:flags=lanczos';
     return [
       '-hide_banner', '-y', //
       if (p.source.kind != MediaKind.image) ...['-ss', seconds(p.trim.start)],
@@ -280,17 +282,17 @@ abstract final class FfmpegArgs {
       // sale en 16 bits y supera los 50 KB que exige WhatsApp).
       if (p.overlayPath == null) ...[
         '-vf',
-        '${p.crop.toFilter()},scale=$size:$size:flags=lanczos,format=rgb24',
+        '$scaled,format=rgb24',
       ] else ...[
         ...overlayInput(p),
         '-filter_complex',
         [
-          '[0:v]${p.crop.toFilter()},scale=$size:$size:flags=lanczos,'
-              'format=rgba[base]',
+          '[0:v]$scaled,format=rgba[base]',
           overlayStep(p, input: 'base', output: 'ov1', size: size),
           '[ov1]format=rgb24[v]',
         ].join(';'),
-        '-map', '[v]',
+        '-map',
+        '[v]',
       ],
       '-frames:v', '1',
       ...stripMetadata,

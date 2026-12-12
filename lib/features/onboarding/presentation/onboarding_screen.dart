@@ -35,10 +35,17 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final steps = [
-      (Icons.movie_filter_outlined, l10n.onboarding1Title, l10n.onboarding1Body),
+      (
+        Icons.movie_filter_outlined,
+        l10n.onboarding1Title,
+        l10n.onboarding1Body,
+      ),
       (Icons.graphic_eq, l10n.onboarding2Title, l10n.onboarding2Body),
-      (Icons.collections_bookmark_outlined, l10n.onboarding3Title,
-          l10n.onboarding3Body),
+      (
+        Icons.collections_bookmark_outlined,
+        l10n.onboarding3Title,
+        l10n.onboarding3Body,
+      ),
     ];
     final last = _page == steps.length - 1;
 
@@ -70,7 +77,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           else
                             CircleAvatar(
                               radius: 70,
-                              backgroundColor: theme.colorScheme.primaryContainer,
+                              backgroundColor:
+                                  theme.colorScheme.primaryContainer,
                               child: Icon(
                                 icon,
                                 size: 64,
@@ -129,7 +137,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           duration: const Duration(milliseconds: 250),
                           curve: Curves.easeOut,
                         ),
-                  child: Text(last ? l10n.onboardingStart : l10n.onboardingNext),
+                  child: Text(
+                    last ? l10n.onboardingStart : l10n.onboardingNext,
+                  ),
                 ),
               ),
             ),

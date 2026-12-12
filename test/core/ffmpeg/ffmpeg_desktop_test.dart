@@ -102,12 +102,11 @@ void main() {
   /// PNG 512×512 transparente con un recuadro opaco (hace de texto).
   Future<String> overlayPng() async {
     final path = '${tmp.path}/overlay.png';
+    const box = 'drawbox=x=56:y=400:w=400:h=80:color=red@1:t=fill';
     final r = await Process.run('ffmpeg', [
       '-loglevel', 'error', '-y', //
       '-f', 'lavfi',
-      '-i',
-      'color=c=black@0.0:s=512x512,format=rgba,'
-          'drawbox=x=56:y=400:w=400:h=80:color=red@1:t=fill',
+      '-i', 'color=c=black@0.0:s=512x512,format=rgba,$box',
       '-frames:v', '1',
       path,
     ]);
@@ -120,7 +119,7 @@ void main() {
   Future<void> graphOk(List<String> args) async {
     final patched = [
       for (final a in args.sublist(0, args.length - 1))
-        a == 'libwebp' || a == 'libwebp_anim' ? 'rawvideo' : a,
+        if (a == 'libwebp' || a == 'libwebp_anim') 'rawvideo' else a,
       '-f', 'null', '-', //
     ];
     final r = await Process.run('ffmpeg', ['-loglevel', 'error', ...patched]);

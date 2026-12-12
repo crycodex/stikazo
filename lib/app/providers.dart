@@ -77,8 +77,8 @@ class PacksNotifier extends AsyncNotifier<List<StickerPack>> {
       await store.save(packs);
     }
     final pruned = PacksStore.prune(packs, creations.map((c) => c.id));
-    if (!identical(pruned, packs) &&
-        pruned.indexed.any((e) => !identical(e.$2, packs![e.$1]))) {
+    final loaded = packs;
+    if (pruned.indexed.any((e) => !identical(e.$2, loaded[e.$1]))) {
       await store.save(pruned);
     }
     return pruned;
@@ -115,7 +115,7 @@ class PacksNotifier extends AsyncNotifier<List<StickerPack>> {
   Future<void> rename(String packId, String name) => _mutate(
     (packs) => [
       for (final p in packs)
-        p.id == packId ? p.copyWith(name: name.trim()) : p,
+        if (p.id == packId) p.copyWith(name: name.trim()) else p,
     ],
   );
 
@@ -128,11 +128,12 @@ class PacksNotifier extends AsyncNotifier<List<StickerPack>> {
   Future<void> removeSticker(String packId, String stickerId) => _mutate(
     (packs) => [
       for (final p in packs)
-        p.id == packId
-            ? p.copyWith(
-                stickerIds: p.stickerIds.where((s) => s != stickerId).toList(),
-              )
-            : p,
+        if (p.id == packId)
+          p.copyWith(
+            stickerIds: p.stickerIds.where((s) => s != stickerId).toList(),
+          )
+        else
+          p,
     ],
   );
 
@@ -166,7 +167,7 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
   @override
   Future<AppSettings> build() async {
     final store = await ref.watch(settingsStoreProvider.future);
-    return store.load();
+    return await store.load();
   }
 
   Future<void> _update(AppSettings Function(AppSettings s) change) async {
@@ -184,7 +185,10 @@ class SettingsNotifier extends AsyncNotifier<AppSettings> {
 }
 
 /// Borra stickers y los quita de sus packs.
-Future<void> deleteCreations(WidgetRef ref, Iterable<Creation> creations) async {
+Future<void> deleteCreations(
+  WidgetRef ref,
+  Iterable<Creation> creations,
+) async {
   final store = await ref.read(creationsStoreProvider.future);
   for (final c in creations) {
     await store.delete(c);

@@ -63,10 +63,7 @@ class WhatsAppService {
   /// ("already added"); así, un pack con stickers nuevos es un pack nuevo y
   /// reenviar el mismo contenido da un aviso claro. Incluye el id del pack
   /// para que dos packs con los mismos stickers no choquen.
-  static String packIdentifier(
-    StickerPack pack,
-    List<Creation> stickers,
-  ) {
+  static String packIdentifier(StickerPack pack, List<Creation> stickers) {
     final ids = stickers.map((c) => c.id).toList()..sort();
     var hash = 0x811C9DC5; // FNV-1a de 32 bits: estable entre ejecuciones.
     for (final unit in '${pack.id}|${pack.name}|${ids.join(',')}'.codeUnits) {

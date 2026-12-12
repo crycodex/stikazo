@@ -8,6 +8,7 @@ import 'package:stikazo/features/library/data/creations_store.dart';
 
 import '../../../helpers/app_harness.dart';
 import '../../../helpers/fake_runner.dart';
+import '../../../helpers/memory_stores.dart';
 import '../../../helpers/projects.dart';
 
 void main() {
@@ -18,6 +19,7 @@ void main() {
   testWidgets('exporta y navega a la pantalla del sticker', (tester) async {
     final pushed = <String, Object?>{};
     final store = CreationsStore(tmp);
+    final packs = MemoryPacksStore(const []);
     await pumpWithRouter(
       tester,
       initial: ExportScreen(project: gifProject()),
@@ -28,6 +30,7 @@ void main() {
               StickerExporter(runner: FakeRunner(), store: store, isIOS: true),
         ),
         creationsProvider.overrideWith((ref) => store.list()),
+        packsStoreProvider.overrideWith((ref) async => packs),
       ],
     );
     // El exportador escribe archivos reales: deja correr el IO y re-pinta.
@@ -41,7 +44,11 @@ void main() {
 
     expect(find.text('creation-route'), findsOneWidget);
     expect(pushed['creation'], isNotNull);
-    expect(await tester.runAsync(store.list), hasLength(1));
+    final saved = await tester.runAsync(store.list);
+    expect(saved, hasLength(1));
+    // El GIF es animado: queda en un pack animado nuevo.
+    expect(packs.packs!.single.animated, isTrue);
+    expect(packs.packs!.single.stickerIds, [saved!.single.id]);
   });
 
   testWidgets('cancelar vuelve atrás sin guardar nada', (tester) async {

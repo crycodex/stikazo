@@ -40,10 +40,7 @@ class PacksScreen extends ConsumerWidget {
       body: switch (packs) {
         AsyncData(:final value) when value.isEmpty => Center(
           child: SingleChildScrollView(
-            child: EmptyState(
-              title: l10n.navPacks,
-              body: l10n.packsEmpty,
-            ),
+            child: EmptyState(title: l10n.navPacks, body: l10n.packsEmpty),
           ),
         ),
         AsyncData(:final value) => ListView.separated(

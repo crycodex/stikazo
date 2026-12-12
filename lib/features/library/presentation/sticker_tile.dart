@@ -66,7 +66,9 @@ class StickerTile extends StatelessWidget {
                 left: 6,
                 top: 6,
                 child: Icon(
-                  isSelected ? Icons.check_circle : Icons.radio_button_unchecked,
+                  isSelected
+                      ? Icons.check_circle
+                      : Icons.radio_button_unchecked,
                   color: isSelected ? scheme.primary : scheme.outline,
                 ),
               ),

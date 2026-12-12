@@ -34,9 +34,7 @@ class PacksStore {
 
   Future<void> save(List<StickerPack> packs) async {
     await file.parent.create(recursive: true);
-    await file.writeAsString(
-      jsonEncode([for (final p in packs) p.toJson()]),
-    );
+    await file.writeAsString(jsonEncode([for (final p in packs) p.toJson()]));
   }
 
   /// Packs iniciales para quien ya tenía stickers antes de los packs con
@@ -83,11 +81,12 @@ class PacksStore {
     final existing = existingIds.toSet();
     return [
       for (final p in packs)
-        p.stickerIds.every(existing.contains)
-            ? p
-            : p.copyWith(
-                stickerIds: p.stickerIds.where(existing.contains).toList(),
-              ),
+        if (p.stickerIds.every(existing.contains))
+          p
+        else
+          p.copyWith(
+            stickerIds: p.stickerIds.where(existing.contains).toList(),
+          ),
     ];
   }
 
@@ -100,9 +99,10 @@ class PacksStore {
     for (final p in packs)
       if (p.id == packId)
         p.copyWith(
-          stickerIds: {...p.stickerIds, ...ids}
-              .take(StickerPackSpec.maxStickers)
-              .toList(),
+          stickerIds: {
+            ...p.stickerIds,
+            ...ids,
+          }.take(StickerPackSpec.maxStickers).toList(),
         )
       else
         p,
@@ -117,14 +117,15 @@ class PacksStore {
   }) {
     if (!creation.hasWebp) return packs;
     final animated = creation.animatedWebp;
-    final candidates = packs
-        .where(
-          (p) =>
-              p.animated == animated &&
-              p.stickerIds.length < StickerPackSpec.maxStickers,
-        )
-        .toList()
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    final candidates =
+        packs
+            .where(
+              (p) =>
+                  p.animated == animated &&
+                  p.stickerIds.length < StickerPackSpec.maxStickers,
+            )
+            .toList()
+          ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
     if (candidates.isNotEmpty) {
       return addStickers(packs, candidates.first.id, [creation.id]);
     }

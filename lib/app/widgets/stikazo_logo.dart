@@ -9,13 +9,8 @@ class StikazoMark extends StatelessWidget {
   static const asset = 'assets/brand/stikazo-mark-green.png';
 
   @override
-  Widget build(BuildContext context) => Image.asset(
-    asset,
-    width: size,
-    height: size,
-    semanticLabel: 'Stikazo',
-    filterQuality: FilterQuality.medium,
-  );
+  Widget build(BuildContext context) =>
+      Image.asset(asset, width: size, height: size, semanticLabel: 'Stikazo');
 }
 
 /// Símbolo + nombre, para el AppBar.
@@ -40,12 +35,7 @@ class StikazoLockup extends StatelessWidget {
 
 /// Estado vacío con el logo y una llamada a la acción.
 class EmptyState extends StatelessWidget {
-  const new({
-    required this.title,
-    required this.body,
-    super.key,
-    this.action,
-  });
+  const new({required this.title, required this.body, super.key, this.action});
 
   final String title;
   final String body;

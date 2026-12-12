@@ -54,6 +54,12 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
           });
         },
       );
+      // Al pack de su tipo, para que 3 stickers ya formen un pack listo.
+      try {
+        await ref.read(packsProvider.notifier).placeNew(result.creation);
+      } on Object catch (e) {
+        debugPrint('Stikazo: no se pudo agregar al pack: $e');
+      }
       ref.invalidate(creationsProvider);
       if (!mounted) return;
       context.pushReplacement('/creation/${result.creation.id}', extra: result);

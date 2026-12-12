@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:stikazo/app/providers.dart';
 import 'package:stikazo/core/ffmpeg/media_probe.dart';
@@ -40,6 +41,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      await tester.tap(find.byKey(const Key('createFab')));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Galería'));
       await tester.pumpAndSettle();
 

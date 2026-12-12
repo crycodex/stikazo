@@ -12,8 +12,8 @@ import 'package:stikazo/core/errors/app_failure.dart';
 import 'package:stikazo/core/errors/failure_message.dart';
 import 'package:stikazo/features/export/data/sticker_exporter.dart';
 import 'package:stikazo/features/library/domain/creation.dart';
-import 'package:stikazo/features/library/presentation/pack_card.dart';
 import 'package:stikazo/features/onboarding/presentation/whatsapp_guide.dart';
+import 'package:stikazo/features/packs/presentation/pack_dialogs.dart';
 import 'package:stikazo/l10n/gen/app_localizations.dart';
 import 'package:video_player/video_player.dart';
 
@@ -149,9 +149,7 @@ class _CreationViewState extends ConsumerState<_CreationView> {
     );
     if (confirmed != true || !mounted) return;
     await _video.pause();
-    final store = await ref.read(creationsStoreProvider.future);
-    await store.delete(_c);
-    ref.invalidate(creationsProvider);
+    await deleteCreations(ref, [_c]);
     if (mounted) context.go('/');
   }
 
@@ -252,10 +250,55 @@ class _CreationViewState extends ConsumerState<_CreationView> {
                   style: theme.textTheme.bodySmall,
                 ),
               ),
-            PackCard(creations: widget.all),
+            _PacksSection(creation: _c),
           ],
         ],
       ),
+    );
+  }
+}
+
+/// Packs donde está el sticker y botón para agregarlo a otro.
+class _PacksSection extends ConsumerWidget {
+  const new({required this.creation});
+
+  final Creation creation;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final packs = (ref.watch(packsProvider).value ?? const [])
+        .where((p) => p.stickerIds.contains(creation.id))
+        .toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l10n.creationInPacks, style: theme.textTheme.titleMedium),
+        const SizedBox(height: 8),
+        if (packs.isEmpty)
+          Text(l10n.creationNotInPacks, style: theme.textTheme.bodySmall)
+        else
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final p in packs)
+                ActionChip(
+                  avatar: const Icon(Icons.collections_bookmark_outlined),
+                  label: Text(p.name),
+                  onPressed: () => context.push('/pack/${p.id}'),
+                ),
+            ],
+          ),
+        const SizedBox(height: 12),
+        FilledButton.tonalIcon(
+          key: const Key('addToPack'),
+          onPressed: () => showAddToPackSheet(context, ref, [creation]),
+          icon: const Icon(Icons.library_add_outlined),
+          label: Text(l10n.addToPackTitle),
+        ),
+      ],
     );
   }
 }

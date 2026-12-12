@@ -18,7 +18,9 @@ Future<String?> showNewPackDialog(
     builder: (context) => _NewPackDialog(fixedAnimated: animated),
   );
   if (result == null) return null;
-  return ref.read(packsProvider.notifier).create(result.$1, animated: result.$2);
+  return await ref
+      .read(packsProvider.notifier)
+      .create(result.$1, animated: result.$2);
 }
 
 class _NewPackDialog extends StatefulWidget {

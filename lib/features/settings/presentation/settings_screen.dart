@@ -14,7 +14,8 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final mode = ref.watch(settingsProvider).value?.themeMode ?? ThemeMode.system;
+    final mode =
+        ref.watch(settingsProvider).value?.themeMode ?? ThemeMode.system;
     final installed = ref.watch(whatsAppInstalledProvider).value;
 
     return Scaffold(
@@ -30,17 +31,14 @@ class SettingsScreen extends ConsumerWidget {
             segments: [
               ButtonSegment(
                 value: ThemeMode.system,
-                icon: const Icon(Icons.brightness_auto),
                 label: Text(l10n.themeSystem),
               ),
               ButtonSegment(
                 value: ThemeMode.light,
-                icon: const Icon(Icons.light_mode_outlined),
                 label: Text(l10n.themeLight),
               ),
               ButtonSegment(
                 value: ThemeMode.dark,
-                icon: const Icon(Icons.dark_mode_outlined),
                 label: Text(l10n.themeDark),
               ),
             ],

@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:meta/meta.dart';
 
 /// Preferencias de la app guardadas en `settings.json`.
 @immutable
@@ -7,8 +6,8 @@ class AppSettings {
   const new({this.themeMode = ThemeMode.system, this.onboardingSeen = false});
 
   factory fromJson(Map<String, Object?> json) => AppSettings(
-    themeMode: ThemeMode.values.asNameMap()[json['themeMode']] ??
-        ThemeMode.system,
+    themeMode:
+        ThemeMode.values.asNameMap()[json['themeMode']] ?? ThemeMode.system,
     onboardingSeen: json['onboardingSeen'] as bool? ?? false,
   );
 

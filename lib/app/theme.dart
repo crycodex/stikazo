@@ -119,9 +119,7 @@ abstract final class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: scheme.surface,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: isDark
-            ? const Color(0xFF103529)
-            : AppColors.greenTint,
+        indicatorColor: isDark ? const Color(0xFF103529) : AppColors.greenTint,
         iconTheme: WidgetStateProperty.resolveWith(
           (states) => IconThemeData(
             color: states.contains(WidgetState.selected)

@@ -47,8 +47,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   Future<void> _create() async {
     final source = await showCreateSheet(context);
     if (source == null || !mounted) return;
-    if (source == CreateSource.text) return _createText();
-    await _pick(source);
+    if (source == CreateSource.text) {
+      await _createText();
+    } else {
+      await _pick(source);
+    }
   }
 
   Future<void> _pick(CreateSource source) async {
@@ -339,9 +342,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   StickerTile(
                     key: Key('creation-${c.id}'),
                     creation: c,
-                    selected: selected == null
-                        ? null
-                        : selected.contains(c.id),
+                    selected: selected?.contains(c.id),
                     onTap: () => selected == null
                         ? context.push('/creation/${c.id}')
                         : _toggle(c.id),
