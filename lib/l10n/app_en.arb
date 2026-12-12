@@ -187,7 +187,7 @@
   "themeLight": "Light",
   "themeDark": "Dark",
   "settingsIntro": "Show the intro",
-  "settingsAbout": "Stickers with sound, made on your phone. Nothing leaves your device.",
+  "settingsAbout": "Stickers with sound, made on your phone. Your stickers never leave your device.",
   "onboarding1Title": "Make stickers in seconds",
   "onboarding1Body": "Use a video, a GIF, a photo or just text.",
   "onboarding2Title": "Give them sound",
@@ -196,5 +196,11 @@
   "onboarding3Body": "Group your stickers and add them to WhatsApp in one tap.",
   "onboardingNext": "Next",
   "onboardingStart": "Get started",
-  "onboardingSkip": "Skip"
+  "onboardingSkip": "Skip",
+  "moreAppsTitle": "More from the developer",
+  "moreAppsSubtitle": "Other apps by cry.code",
+  "moreAppsAllPlay": "See all on Google Play",
+  "moreAppsAllAppStore": "See all on the App Store",
+  "moreAppsError": "We couldn’t load the list. Check your connection.",
+  "moreAppsRetry": "Retry"
 }

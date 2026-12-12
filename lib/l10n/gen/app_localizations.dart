@@ -926,7 +926,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAbout.
   ///
   /// In es, this message translates to:
-  /// **'Stickers con sonido, hechos en tu teléfono. Nada sale del dispositivo.'**
+  /// **'Stickers con sonido, hechos en tu teléfono. Tus stickers nunca salen del dispositivo.'**
   String get settingsAbout;
 
   /// No description provided for @onboarding1Title.
@@ -982,6 +982,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Saltar'**
   String get onboardingSkip;
+
+  /// No description provided for @moreAppsTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Más del desarrollador'**
+  String get moreAppsTitle;
+
+  /// No description provided for @moreAppsSubtitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Otras apps de cry.code'**
+  String get moreAppsSubtitle;
+
+  /// No description provided for @moreAppsAllPlay.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver todas en Google Play'**
+  String get moreAppsAllPlay;
+
+  /// No description provided for @moreAppsAllAppStore.
+  ///
+  /// In es, this message translates to:
+  /// **'Ver todas en el App Store'**
+  String get moreAppsAllAppStore;
+
+  /// No description provided for @moreAppsError.
+  ///
+  /// In es, this message translates to:
+  /// **'No pudimos cargar la lista. Revisa tu conexión.'**
+  String get moreAppsError;
+
+  /// No description provided for @moreAppsRetry.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get moreAppsRetry;
 }
 
 class _AppLocalizationsDelegate

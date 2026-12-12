@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:stikazo/app/providers.dart';
 import 'package:stikazo/app/widgets/stikazo_logo.dart';
 import 'package:stikazo/features/onboarding/presentation/whatsapp_guide.dart';
+import 'package:stikazo/features/settings/presentation/more_apps_section.dart';
 import 'package:stikazo/l10n/gen/app_localizations.dart';
 
 /// Pestaña «Ajustes»: tema, guía de WhatsApp e introducción.
@@ -37,10 +38,7 @@ class SettingsScreen extends ConsumerWidget {
                 value: ThemeMode.light,
                 label: Text(l10n.themeLight),
               ),
-              ButtonSegment(
-                value: ThemeMode.dark,
-                label: Text(l10n.themeDark),
-              ),
+              ButtonSegment(value: ThemeMode.dark, label: Text(l10n.themeDark)),
             ],
             selected: {mode},
             onSelectionChanged: (v) =>
@@ -61,6 +59,13 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.push('/onboarding'),
           ),
           const SizedBox(height: 24),
+          const Card(
+            child: Padding(
+              padding: EdgeInsets.all(16),
+              child: MoreAppsSection(),
+            ),
+          ),
+          const SizedBox(height: 32),
           const Center(child: StikazoMark(size: 56)),
           const SizedBox(height: 8),
           Text(

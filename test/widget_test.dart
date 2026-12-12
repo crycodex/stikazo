@@ -24,6 +24,7 @@ void main() {
           whatsAppInstalledProvider.overrideWith((ref) async => false),
           settingsStoreProvider.overrideWith((ref) async => store),
           packsStoreProvider.overrideWith((ref) async => MemoryPacksStore()),
+          developerAppsProvider.overrideWith((ref) async => const []),
         ],
         child: const StikazoApp(),
       ),

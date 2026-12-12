@@ -479,7 +479,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAbout =>
-      'Stickers with sound, made on your phone. Nothing leaves your device.';
+      'Stickers with sound, made on your phone. Your stickers never leave your device.';
 
   @override
   String get onboarding1Title => 'Make stickers in seconds';
@@ -509,4 +509,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboardingSkip => 'Skip';
+
+  @override
+  String get moreAppsTitle => 'More from the developer';
+
+  @override
+  String get moreAppsSubtitle => 'Other apps by cry.code';
+
+  @override
+  String get moreAppsAllPlay => 'See all on Google Play';
+
+  @override
+  String get moreAppsAllAppStore => 'See all on the App Store';
+
+  @override
+  String get moreAppsError =>
+      'We couldn’t load the list. Check your connection.';
+
+  @override
+  String get moreAppsRetry => 'Retry';
 }

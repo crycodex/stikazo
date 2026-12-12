@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:ui' show PlatformDispatcher;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,8 +13,10 @@ import 'package:stikazo/features/library/data/creations_store.dart';
 import 'package:stikazo/features/library/domain/creation.dart';
 import 'package:stikazo/features/packs/data/packs_store.dart';
 import 'package:stikazo/features/packs/domain/sticker_pack.dart';
+import 'package:stikazo/features/settings/data/developer_apps_repository.dart';
 import 'package:stikazo/features/settings/data/settings_store.dart';
 import 'package:stikazo/features/settings/domain/app_settings.dart';
+import 'package:stikazo/features/settings/domain/developer_app.dart';
 
 final ffmpegRunnerProvider = Provider<FfmpegRunner>((ref) => FfmpegKitRunner());
 
@@ -195,3 +198,22 @@ Future<void> deleteCreations(
   }
   ref.invalidate(creationsProvider);
 }
+
+final developerAppsRepositoryProvider = Provider<DeveloperAppsRepository>(
+  (ref) => const DeveloperAppsRepository(),
+);
+
+/// `true` en iOS: decide la tienda de «Más del desarrollador».
+final isIOSProvider = Provider<bool>((ref) => Platform.isIOS);
+
+/// Otras apps del desarrollador en la tienda de esta plataforma.
+final developerAppsProvider = FutureProvider<List<DeveloperApp>>((ref) {
+  final locale = PlatformDispatcher.instance.locale;
+  return ref
+      .watch(developerAppsRepositoryProvider)
+      .fetch(
+        iOS: ref.watch(isIOSProvider),
+        languageCode: locale.languageCode,
+        countryCode: locale.countryCode ?? 'US',
+      );
+});
