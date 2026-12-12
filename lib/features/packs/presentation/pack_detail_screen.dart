@@ -189,8 +189,8 @@ class _PackDetailScreenState extends ConsumerState<PackDetailScreen> {
               child: Text(l10n.packEmptyDetail, textAlign: TextAlign.center),
             )
           else
-            GridView.count(
-              crossAxisCount: 4,
+            GridView.extent(
+              maxCrossAxisExtent: 100,
               mainAxisSpacing: 8,
               crossAxisSpacing: 8,
               shrinkWrap: true,
@@ -289,8 +289,8 @@ class _StickerPickerState extends State<_StickerPicker> {
                 )
               else
                 Flexible(
-                  child: GridView.count(
-                    crossAxisCount: 4,
+                  child: GridView.extent(
+                    maxCrossAxisExtent: 100,
                     mainAxisSpacing: 8,
                     crossAxisSpacing: 8,
                     shrinkWrap: true,

@@ -13,6 +13,7 @@ class Creation {
     required this.animatedWebp,
     required this.hasWebp,
     this.hasSound = false,
+    this.hasMp4 = true,
   });
 
   factory fromJson(String directory, Map<String, Object?> json) => Creation(
@@ -24,6 +25,7 @@ class Creation {
     animatedWebp: json['animatedWebp']! as bool,
     hasWebp: json['hasWebp']! as bool,
     hasSound: json['hasSound'] as bool? ?? false,
+    hasMp4: json['hasMp4'] as bool? ?? true,
   );
 
   static const mp4Name = 'sticker.mp4';
@@ -47,6 +49,10 @@ class Creation {
   /// `true` si hay `sticker.opus` para el pack con sonido.
   final bool hasSound;
 
+  /// `false` si el codificador H.264 del teléfono falló: el sticker igual
+  /// sirve para el pack, pero no se puede guardar ni compartir como video.
+  final bool hasMp4;
+
   String get mp4Path => p.join(directory, mp4Name);
   String get webpPath => p.join(directory, webpName);
   String get trayPath => p.join(directory, trayName);
@@ -60,5 +66,6 @@ class Creation {
     'animatedWebp': animatedWebp,
     'hasWebp': hasWebp,
     'hasSound': hasSound,
+    'hasMp4': hasMp4,
   };
 }

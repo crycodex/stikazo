@@ -17,14 +17,9 @@ enum ExportStage { video, sticker, tray, sound }
 /// Resultado de exportar.
 @immutable
 class ExportResult {
-  const new({
-    required this.creation,
-    required this.usedSoftwareEncoder,
-    this.webpReduction,
-  });
+  const new({required this.creation, this.webpReduction});
 
   final Creation creation;
-  final bool usedSoftwareEncoder;
 
   /// Solo para WebP animado.
   final WebpReduction? webpReduction;
@@ -84,29 +79,18 @@ class StickerExporter {
   ) async {
     final length = project.trim.length;
 
-    // 1. MP4 (hardware, con fallback por software).
+    // 1. MP4 con el codificador por hardware. Sin respaldo por software (ver
+    //    riesgos de patentes en docs/ADR-001-ffmpeg.md): si falla, se sigue
+    //    sin MP4 y el sticker vale igual para el pack de WhatsApp.
     final mp4 = p.join(dir, Creation.mp4Name);
-    var usedSoftware = false;
-    var result = await _runner.run(
+    final result = await _runner.run(
       FfmpegArgs.mp4(project, output: mp4, videoEncoder: hardwareEncoder),
       expectedDuration: length,
       onProgress: (f) => onProgress?.call(ExportStage.video, f),
     );
     _throwIfCancelled(result);
-    if (!result.success) {
-      usedSoftware = true;
-      result = await _runner.run(
-        FfmpegArgs.mp4(
-          project,
-          output: mp4,
-          videoEncoder: Mp4Spec.softwareFallbackEncoder,
-        ),
-        expectedDuration: length,
-        onProgress: (f) => onProgress?.call(ExportStage.video, f),
-      );
-      _throwIfCancelled(result);
-      if (!result.success) throw EncodingFailure(result.logs);
-    }
+    final hasMp4 = result.success;
+    if (!hasMp4 && File(mp4).existsSync()) await File(mp4).delete();
 
     // 2. WebP (animado o estático).
     final webp = p.join(dir, Creation.webpName);
@@ -142,6 +126,8 @@ class StickerExporter {
       }
     }
     if (!hasWebp && File(webp).existsSync()) await File(webp).delete();
+    // Sin video ni sticker no queda nada útil.
+    if (!hasMp4 && !hasWebp) throw EncodingFailure(result.logs);
     onProgress?.call(ExportStage.sticker, 1);
 
     // 3. Ícono de bandeja.
@@ -179,13 +165,10 @@ class StickerExporter {
       animatedWebp: animated,
       hasWebp: hasWebp,
       hasSound: hasSound,
+      hasMp4: hasMp4,
     );
     await _store.save(creation);
-    return ExportResult(
-      creation: creation,
-      usedSoftwareEncoder: usedSoftware,
-      webpReduction: reduction,
-    );
+    return ExportResult(creation: creation, webpReduction: reduction);
   }
 
   Future<void> cancel() => _runner.cancel();

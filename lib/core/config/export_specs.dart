@@ -18,9 +18,8 @@ abstract final class Mp4Spec {
   static const String androidEncoder = 'h264_mediacodec';
   static const String iosEncoder = 'h264_videotoolbox';
 
-  /// Fallback de software si el codificador por hardware falla.
-  /// Ver riesgos de patentes en docs/ADR-001-ffmpeg.md.
-  static const String softwareFallbackEncoder = 'libopenh264';
+  // Sin codificador de software: libopenh264 compilado dentro de la app no
+  // tiene cubiertas las patentes de H.264. Ver docs/ADR-001-ffmpeg.md.
 
   static const int videoBitrateKbps = 1500;
   static const int audioBitrateKbps = 128;

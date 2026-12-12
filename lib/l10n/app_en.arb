@@ -48,7 +48,6 @@
   "reductionFps": "frame rate",
   "reductionQuality": "quality",
   "reductionDuration": "duration",
-  "creationSoftwareEncoder": "Your phone rejected the fast encoder; we used a slower one.",
   "packTitle": "WhatsApp pack with sound",
   "packBody": "Your stickers play their sound when tapped on WhatsApp 2.26.48 or later. Older versions add them without sound.",
   "packNeedMore": "WhatsApp needs at least {min} stickers per pack. {missing} to go.",
@@ -203,5 +202,6 @@
   "moreAppsAllAppStore": "See all on the App Store",
   "moreAppsError": "We couldn’t load the list. Check your connection.",
   "moreAppsRetry": "Retry",
-  "settingsLicenses": "Open-source licences"
+  "settingsLicenses": "Open-source licences",
+  "creationNoMp4": "Your phone couldn’t create the video, so this sticker can’t be saved or shared as a video. It still works in your WhatsApp pack."
 }

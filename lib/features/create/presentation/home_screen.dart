@@ -179,8 +179,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   Future<void> _shareSelected(List<Creation> all) async {
     final files = [
-      for (final c in _selection(all)) XFile(c.mp4Path, mimeType: 'video/mp4'),
+      for (final c in _selection(all))
+        if (c.hasMp4) XFile(c.mp4Path, mimeType: 'video/mp4'),
     ];
+    if (files.isEmpty) return;
     await SharePlus.instance.share(ShareParams(files: files));
   }
 
@@ -333,8 +335,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         else
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 96),
-            sliver: SliverGrid.count(
-              crossAxisCount: 3,
+            sliver: SliverGrid.extent(
+              // 3 columnas en teléfono; más en iPad.
+              maxCrossAxisExtent: 160,
               mainAxisSpacing: 10,
               crossAxisSpacing: 10,
               children: [

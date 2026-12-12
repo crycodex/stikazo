@@ -93,7 +93,6 @@
   "reductionFps": "fotogramas por segundo",
   "reductionQuality": "calidad",
   "reductionDuration": "duración",
-  "creationSoftwareEncoder": "Tu teléfono no aceptó el codificador rápido; usamos uno más lento.",
   "packTitle": "Pack de WhatsApp con sonido",
   "packBody": "Tus stickers suenan al tocarlos en WhatsApp 2.26.48 o superior. En versiones anteriores llegan sin sonido.",
   "packNeedMore": "WhatsApp pide al menos {min} stickers por pack. Te faltan {missing}.",
@@ -258,5 +257,6 @@
   "moreAppsAllAppStore": "Ver todas en el App Store",
   "moreAppsError": "No pudimos cargar la lista. Revisa tu conexión.",
   "moreAppsRetry": "Reintentar",
-  "settingsLicenses": "Licencias de código abierto"
+  "settingsLicenses": "Licencias de código abierto",
+  "creationNoMp4": "Tu teléfono no pudo crear el video, así que este sticker no se puede guardar ni compartir como video. Igual funciona en tu pack de WhatsApp."
 }

@@ -31,12 +31,11 @@ void main() {
     expect(File(result.creation.trayPath).existsSync(), isTrue);
     expect(result.creation.animatedWebp, isTrue);
     expect(result.creation.hasWebp, isTrue);
-    expect(result.usedSoftwareEncoder, isFalse);
     expect(runner.calls.first, contains(Mp4Spec.iosEncoder));
     expect(await store.list(), hasLength(1));
   });
 
-  test('si falla el hardware, reintenta por software', () async {
+  test('si falla el hardware: sigue sin MP4 y sin respaldo', () async {
     final runner = FakeRunner(failEncoders: {Mp4Spec.androidEncoder});
     final exporter = StickerExporter(
       runner: runner,
@@ -44,13 +43,17 @@ void main() {
       isIOS: false,
     );
     final result = await exporter.export(videoProject());
-    expect(result.usedSoftwareEncoder, isTrue);
-    expect(runner.calls[1], contains(Mp4Spec.softwareFallbackEncoder));
+    expect(result.creation.hasMp4, isFalse);
+    expect(result.creation.hasWebp, isTrue);
+    expect(File(result.creation.mp4Path).existsSync(), isFalse);
+    // Un solo intento de MP4: ningún codificador por software.
+    expect(runner.calls.where((c) => c.last.endsWith('.mp4')), hasLength(1));
+    expect((await store.list()).single.hasMp4, isFalse);
   });
 
-  test('si fallan ambos codificadores: EncodingFailure y limpia', () async {
+  test('sin MP4 ni WebP: EncodingFailure y limpia', () async {
     final runner = FakeRunner(
-      failEncoders: {Mp4Spec.androidEncoder, Mp4Spec.softwareFallbackEncoder},
+      failEncoders: {Mp4Spec.androidEncoder, 'libwebp_anim'},
     );
     final exporter = StickerExporter(
       runner: runner,

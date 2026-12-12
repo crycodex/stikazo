@@ -12,6 +12,8 @@ void main() {
       'hasWebp': true,
     });
     expect(c.hasSound, isFalse);
+    // Los stickers anteriores siempre tenían MP4.
+    expect(c.hasMp4, isTrue);
     expect(c.soundPath, '/tmp/x/sticker.opus');
   });
 
@@ -25,7 +27,10 @@ void main() {
       animatedWebp: true,
       hasWebp: true,
       hasSound: true,
+      hasMp4: false,
     );
-    expect(Creation.fromJson('/tmp/y', c.toJson()).hasSound, isTrue);
+    final back = Creation.fromJson('/tmp/y', c.toJson());
+    expect(back.hasSound, isTrue);
+    expect(back.hasMp4, isFalse);
   });
 }

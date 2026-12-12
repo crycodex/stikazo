@@ -74,19 +74,22 @@ class _CreationView extends ConsumerStatefulWidget {
 }
 
 class _CreationViewState extends ConsumerState<_CreationView> {
-  late final VideoPlayerController _video = VideoPlayerController.file(
-    File(widget.creation.mp4Path),
-  );
+  /// `null` si el sticker no tiene MP4 (falló el codificador del teléfono).
+  late final VideoPlayerController? _video = widget.creation.hasMp4
+      ? VideoPlayerController.file(File(widget.creation.mp4Path))
+      : null;
 
   Creation get _c => widget.creation;
 
   @override
   void initState() {
     super.initState();
+    final video = _video;
+    if (video == null) return;
     unawaited(
-      _video.initialize().then((_) async {
-        await _video.setLooping(true);
-        await _video.play();
+      video.initialize().then((_) async {
+        await video.setLooping(true);
+        await video.play();
         if (mounted) setState(() {});
       }),
     );
@@ -94,7 +97,7 @@ class _CreationViewState extends ConsumerState<_CreationView> {
 
   @override
   void dispose() {
-    unawaited(_video.dispose());
+    unawaited(_video?.dispose());
     super.dispose();
   }
 
@@ -148,9 +151,17 @@ class _CreationViewState extends ConsumerState<_CreationView> {
       ),
     );
     if (confirmed != true || !mounted) return;
-    await _video.pause();
+    await _video?.pause();
     await deleteCreations(ref, [_c]);
     if (mounted) context.go('/');
+  }
+
+  Widget _preview() {
+    final video = _video;
+    if (video != null && video.value.isInitialized) return VideoPlayer(video);
+    // Sin MP4, el WebP (animado si corresponde) hace de vista previa.
+    final still = _c.hasWebp ? _c.webpPath : _c.trayPath;
+    return Image.file(File(still), fit: BoxFit.cover);
   }
 
   String _reductionText(AppLocalizations l10n, List<WebpReductionStep> steps) {
@@ -195,16 +206,14 @@ class _CreationViewState extends ConsumerState<_CreationView> {
               dimension: 240,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(24),
-                child: _video.value.isInitialized
-                    ? VideoPlayer(_video)
-                    : Image.file(File(_c.trayPath), fit: BoxFit.cover),
+                child: _preview(),
               ),
             ),
           ),
           const SizedBox(height: 16),
           FilledButton.icon(
             key: const Key('saveToGallery'),
-            onPressed: _saveToGallery,
+            onPressed: _c.hasMp4 ? _saveToGallery : null,
             icon: const Icon(Icons.download),
             label: Text(l10n.creationSaveToGallery),
           ),
@@ -213,7 +222,7 @@ class _CreationViewState extends ConsumerState<_CreationView> {
             children: [
               Expanded(
                 child: OutlinedButton.icon(
-                  onPressed: _share,
+                  onPressed: _c.hasMp4 ? _share : null,
                   icon: const Icon(Icons.ios_share),
                   label: Text(l10n.creationShare),
                 ),
@@ -229,12 +238,9 @@ class _CreationViewState extends ConsumerState<_CreationView> {
               ),
             ],
           ),
-          if (result?.usedSoftwareEncoder ?? false) ...[
+          if (!_c.hasMp4) ...[
             const SizedBox(height: 8),
-            Text(
-              l10n.creationSoftwareEncoder,
-              style: theme.textTheme.bodySmall,
-            ),
+            Text(l10n.creationNoMp4, style: theme.textTheme.bodySmall),
           ],
           const SizedBox(height: 24),
           WhatsAppGuide(whatsAppInstalled: installed),

@@ -167,10 +167,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reductionDuration => 'duration';
 
   @override
-  String get creationSoftwareEncoder =>
-      'Your phone rejected the fast encoder; we used a slower one.';
-
-  @override
   String get packTitle => 'WhatsApp pack with sound';
 
   @override
@@ -531,4 +527,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLicenses => 'Open-source licences';
+
+  @override
+  String get creationNoMp4 =>
+      'Your phone couldn’t create the video, so this sticker can’t be saved or shared as a video. It still works in your WhatsApp pack.';
 }

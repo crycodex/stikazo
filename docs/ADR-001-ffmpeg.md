@@ -41,7 +41,7 @@ Codificadores:
 - **MP4 en iOS**: `h264_videotoolbox`
 - **Audio**: `aac` (nativo de FFmpeg, LGPL)
 - **WebP animado**: `libwebp_anim`; **WebP estático**: `libwebp`
-- **Fallback de software**: `libopenh264` (incluido en `_full`). Solo se usa si el codificador por hardware falla en un dispositivo concreto (ver riesgos).
+- **Sin respaldo por software** (decidido el 2026-12-12, antes de publicar): `libopenh264` viene en `_full`, pero no se usa. Si el codificador por hardware falla, el sticker se guarda sin MP4 (`Creation.hasMp4 = false`). Sigue sirviendo para el pack de WhatsApp (WebP + Opus); lo único que no se puede es guardarlo ni compartirlo como video.
 
 Los nombres de los codificadores están en `lib/core/config/export_specs.dart`.
 
@@ -56,8 +56,8 @@ Ejecución: siempre con `FFmpegKit.executeAsync`, que corre fuera del hilo de UI
    - Mitigación futura: compilar nuestro propio ffmpeg-kit LGPL solo con libwebp, MediaCodec y VideoToolbox. El tamaño real se mide en la verificación de Fase 0/1.
 2. **`h264_mediacodec` varía según el fabricante** (formatos de píxel, perfiles, bitrate mínimo).
    - En Fase 1 se prueba en al menos 2 dispositivos Android.
-   - Si falla, se reintenta con `libopenh264`.
-3. **Patentes de H.264 con `libopenh264`**: Cisco solo cubre las regalías de *sus* binarios descargados en tiempo de ejecución, no de un binario compilado dentro de la app. Usar el fallback compilado puede exponer a licencias de MPEG LA/Via LA. Los codificadores por hardware no tienen este problema porque la licencia la cubre el fabricante o el SO. **Decidir antes de publicar** si se mantiene el fallback.
+   - Si falla, el sticker queda sin MP4 (ver arriba).
+3. **Patentes de H.264 con `libopenh264`**: Cisco solo cubre las regalías de *sus* binarios descargados en tiempo de ejecución, no de un binario compilado dentro de la app. Usar el fallback compilado puede exponer a licencias de MPEG LA/Via LA. Los codificadores por hardware no tienen este problema porque la licencia la cubre el fabricante o el SO. **Decidido:** no se usa el respaldo, y los codificadores por hardware evitan el problema.
 4. **Obligaciones LGPL-3.0**:
    - Enlace dinámico (el fork lo hace: `.so` en Android y `.xcframework` dinámicos en iOS).
    - Pantalla de licencias en la app (`showLicensePage` + avisos de FFmpeg).

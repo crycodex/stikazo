@@ -58,3 +58,36 @@ Pruebas: `flutter test`. Las que corren FFmpeg real (`test/core/ffmpeg/ffmpeg_de
   - Packs con nombre en `packs.json`: los stickers nuevos van solos al pack más reciente de su tipo. Quien venía de la Fase 1 recibe sus packs automáticos ya migrados.
   - Texto encima de cualquier sticker: un PNG transparente hecho con `StickerTextPainter` que FFmpeg superpone con `overlay`. También hay stickers solo de texto y fotos con la cámara.
   - Introducción la primera vez. Las preferencias se guardan en `settings.json`.
+
+## Publicar
+
+### Android (Google Play)
+
+1. Crea la clave de subida **una sola vez** y guárdala fuera del repositorio, con copia de seguridad (si se pierde, no puedes actualizar la app):
+   ```bash
+   keytool -genkey -v -keystore ~/keys/stikazo-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+   ```
+2. Crea `android/key.properties` (ya está en `.gitignore`):
+   ```properties
+   storeFile=/Users/<tú>/keys/stikazo-upload.jks
+   storePassword=…
+   keyAlias=upload
+   keyPassword=…
+   ```
+3. `flutter build appbundle --release` y sube `build/app/outputs/bundle/release/app-release.aab`.
+   Sin `key.properties`, el bundle sale firmado con la clave de debug y Google Play lo rechaza.
+
+Lint de release está apagado por un fallo de AGP dentro de `image_picker_android` (ver `android/app/build.gradle.kts`).
+
+### iOS (App Store)
+
+`flutter build ipa` (equipo `TMQGHGW295`) y súbelo con Transporter o Xcode › Organizer.
+Ya están listos `ITSAppUsesNonExemptEncryption = false` y `PrivacyInfo.xcprivacy` (sin rastreo ni datos recopilados). La app funciona en iPhone (solo vertical) y en iPad (todas las orientaciones).
+
+### Privacidad (fichas de las tiendas)
+
+- No se recopilan datos: los stickers se crean y se guardan en el teléfono.
+- La red solo se usa en Ajustes › «Más del desarrollador», que lee la lista pública de apps del App Store o de Google Play.
+- Permisos: cámara y micrófono (para crear el sticker) y guardar en la galería. En Android no se piden permisos de galería, porque se usa el selector del sistema.
+- Las dos tiendas piden una URL de política de privacidad: hay un borrador en `docs/PRIVACY.md`.
+

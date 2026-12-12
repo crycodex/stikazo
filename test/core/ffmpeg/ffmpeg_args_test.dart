@@ -92,7 +92,7 @@ void main() {
           ),
         ),
         output: 'o.mp4',
-        videoEncoder: 'libopenh264',
+        videoEncoder: 'h264_mediacodec',
       );
       expect(valueAfter(args, '-i', 1), 'a.m4a');
       expect(valueAfter(args, '-ss'), '0.000');

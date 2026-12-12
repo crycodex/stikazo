@@ -383,12 +383,6 @@ abstract class AppLocalizations {
   /// **'duración'**
   String get reductionDuration;
 
-  /// No description provided for @creationSoftwareEncoder.
-  ///
-  /// In es, this message translates to:
-  /// **'Tu teléfono no aceptó el codificador rápido; usamos uno más lento.'**
-  String get creationSoftwareEncoder;
-
   /// No description provided for @packTitle.
   ///
   /// In es, this message translates to:
@@ -1024,6 +1018,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Licencias de código abierto'**
   String get settingsLicenses;
+
+  /// No description provided for @creationNoMp4.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu teléfono no pudo crear el video, así que este sticker no se puede guardar ni compartir como video. Igual funciona en tu pack de WhatsApp.'**
+  String get creationNoMp4;
 }
 
 class _AppLocalizationsDelegate
