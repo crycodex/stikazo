@@ -54,6 +54,28 @@ abstract final class FfmpegArgs {
     }
   }
 
+  /// Entrada del PNG superpuesto (índice 1), si hay.
+  static List<String> overlayInput(StickerProject p) {
+    final path = p.overlayPath;
+    return path == null ? const [] : ['-i', path];
+  }
+
+  /// Superpone la entrada 1 (texto) sobre [input] y deja el resultado en
+  /// [output]. Si no hay superposición, solo renombra la etiqueta.
+  static String overlayStep(
+    StickerProject p, {
+    required String input,
+    required String output,
+    int? size,
+  }) {
+    if (p.overlayPath == null) return '[$input]null[$output]';
+    final scaled = size == null ? '[1:v]' : '[ov]';
+    final prep = size == null
+        ? ''
+        : '[1:v]scale=$size:$size:flags=lanczos[ov];';
+    return '$prep[$input]${scaled}overlay=0:0:format=auto[$output]';
+  }
+
   /// Cadena de filtros común: recorte 1:1, escala y fps.
   static String visualChain(
     StickerProject p, {
@@ -94,12 +116,15 @@ abstract final class FfmpegArgs {
     final args = <String>[
       '-hide_banner', '-y', //
       ...visualInput(p, fps: fps),
+      ...overlayInput(p),
     ];
+    final audioIndex = p.overlayPath == null ? 1 : 2;
     final background =
         'color=c=${rgbHex(p.backgroundArgb)}:s=${size}x$size:r=$fps:'
         'd=$length[bg]';
     final filters = <String>[
-      '${visualChain(p, size: size, fps: fps)},format=rgba[fg]',
+      '${visualChain(p, size: size, fps: fps)},format=rgba[base]',
+      overlayStep(p, input: 'base', output: 'fg'),
       background,
       '[bg][fg]overlay=shortest=1:format=auto,format=yuv420p[v]',
     ];
@@ -116,7 +141,7 @@ abstract final class FfmpegArgs {
       ]);
       final delayMs = timing.delay.inMilliseconds;
       filters.add(
-        '[1:a]adelay=$delayMs:all=1,apad,atrim=0:$length,'
+        '[$audioIndex:a]adelay=$delayMs:all=1,apad,atrim=0:$length,'
         'aresample=${Mp4Spec.audioSampleRate},'
         'aformat=sample_fmts=fltp:channel_layouts=stereo[a]',
       );
@@ -155,8 +180,13 @@ abstract final class FfmpegArgs {
     return [
       '-hide_banner', '-y', //
       ...visualInput(p, fps: params.fps),
+      ...overlayInput(p),
       '-filter_complex',
-      '${visualChain(p, size: size, fps: params.fps)},format=yuva420p[v]',
+      [
+        '${visualChain(p, size: size, fps: params.fps)},format=rgba[base]',
+        overlayStep(p, input: 'base', output: 'ov1'),
+        '[ov1]format=yuva420p[v]',
+      ].join(';'),
       '-map', '[v]',
       '-an',
       ...stripMetadata,
@@ -178,8 +208,19 @@ abstract final class FfmpegArgs {
   }) => [
     '-hide_banner', '-y', //
     '-i', p.source.path,
-    '-vf',
-    '${p.crop.toFilter()},$_staticScale,format=yuva420p',
+    if (p.overlayPath == null) ...[
+      '-vf',
+      '${p.crop.toFilter()},$_staticScale,format=yuva420p',
+    ] else ...[
+      ...overlayInput(p),
+      '-filter_complex',
+      [
+        '[0:v]${p.crop.toFilter()},$_staticScale,format=rgba[base]',
+        overlayStep(p, input: 'base', output: 'ov1'),
+        '[ov1]format=yuva420p[v]',
+      ].join(';'),
+      '-map', '[v]',
+    ],
     '-frames:v', '1',
     ...stripMetadata,
     '-c:v', 'libwebp',
@@ -237,8 +278,20 @@ abstract final class FfmpegArgs {
       '-i', p.source.path,
       // rgb24: PNG de 8 bits aunque la fuente sea HDR de 10 bits (si no,
       // sale en 16 bits y supera los 50 KB que exige WhatsApp).
-      '-vf',
-      '${p.crop.toFilter()},scale=$size:$size:flags=lanczos,format=rgb24',
+      if (p.overlayPath == null) ...[
+        '-vf',
+        '${p.crop.toFilter()},scale=$size:$size:flags=lanczos,format=rgb24',
+      ] else ...[
+        ...overlayInput(p),
+        '-filter_complex',
+        [
+          '[0:v]${p.crop.toFilter()},scale=$size:$size:flags=lanczos,'
+              'format=rgba[base]',
+          overlayStep(p, input: 'base', output: 'ov1', size: size),
+          '[ov1]format=rgb24[v]',
+        ].join(';'),
+        '-map', '[v]',
+      ],
       '-frames:v', '1',
       ...stripMetadata,
       '-compression_level', '9',

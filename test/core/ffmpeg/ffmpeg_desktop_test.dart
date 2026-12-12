@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stikazo/core/ffmpeg/ffmpeg_args.dart';
+import 'package:stikazo/core/ffmpeg/webp_reducer.dart';
 import 'package:stikazo/features/audio/domain/audio_selection.dart';
 import 'package:stikazo/features/editor/domain/crop_region.dart';
 import 'package:stikazo/features/editor/domain/source_media.dart';
@@ -97,6 +98,78 @@ void main() {
     ]);
     return jsonDecode(r.stdout as String) as Map<String, dynamic>;
   }
+
+  /// PNG 512×512 transparente con un recuadro opaco (hace de texto).
+  Future<String> overlayPng() async {
+    final path = '${tmp.path}/overlay.png';
+    final r = await Process.run('ffmpeg', [
+      '-loglevel', 'error', '-y', //
+      '-f', 'lavfi',
+      '-i', 'color=c=black@0.0:s=512x512,format=rgba,'
+          'drawbox=x=56:y=400:w=400:h=80:color=red@1:t=fill',
+      '-frames:v', '1',
+      path,
+    ]);
+    expect(r.exitCode, 0, reason: '${r.stderr}');
+    return path;
+  }
+
+  /// Valida el grafo de filtros aunque el ffmpeg local no tenga libwebp:
+  /// cambia el códec por `rawvideo` y descarta la salida.
+  Future<void> graphOk(List<String> args) async {
+    final patched = [
+      for (final a in args.sublist(0, args.length - 1))
+        a == 'libwebp' || a == 'libwebp_anim' ? 'rawvideo' : a,
+      '-f', 'null', '-', //
+    ];
+    final r = await Process.run('ffmpeg', ['-loglevel', 'error', ...patched]);
+    expect(r.exitCode, 0, reason: '${r.stderr}');
+  }
+
+  test('texto superpuesto: MP4 con audio, WebP animado, estático y bandeja',
+      () async {
+    final png = await overlayPng();
+    final info = await render(
+      videoProject(
+        audio: const AudioSelection(type: AudioSourceType.original),
+      ).withOverlay(png),
+    );
+    expect(
+      streams(info).map((s) => s['codec_type']),
+      containsAll(['video', 'audio']),
+    );
+    expect(duration(info), closeTo(5, 0.15));
+
+    await graphOk(
+      FfmpegArgs.animatedWebp(
+        gifProject().withOverlay(png),
+        output: '${tmp.path}/a.webp',
+        params: const WebpParams(
+          fps: 10,
+          quality: 60,
+          duration: Duration(seconds: 2),
+        ),
+      ),
+    );
+
+    await graphOk(
+      FfmpegArgs.staticWebp(
+        imageProject().withOverlay(png),
+        output: '${tmp.path}/s.webp',
+        quality: 80,
+      ),
+    );
+
+    final trayArgs = FfmpegArgs.trayPng(
+        imageProject().withOverlay(png),
+      output: '${tmp.path}/t.png',
+    );
+    final run = await Process.run('ffmpeg', ['-loglevel', 'error', ...trayArgs]);
+    expect(run.exitCode, 0, reason: '${run.stderr}');
+    final tray = streams(await probe('${tmp.path}/t.png')).single;
+    expect(tray['width'], 96);
+  }, skip: !hasFfmpeg);
+
 
   test('el MP4 no conserva la ubicación GPS de la fuente', () async {
     final src = '${tmp.path}/gps.mov';

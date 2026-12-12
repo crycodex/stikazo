@@ -85,5 +85,15 @@ extension ProjectTestCopy on StickerProject {
     ),
     audio: audio,
     backgroundArgb: backgroundArgb,
+    overlayPath: overlayPath,
+  );
+
+  StickerProject withOverlay(String path) => StickerProject(
+    source: source,
+    crop: crop,
+    trim: trim,
+    audio: audio,
+    backgroundArgb: backgroundArgb,
+    overlayPath: path,
   );
 }

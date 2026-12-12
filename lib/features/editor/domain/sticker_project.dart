@@ -12,6 +12,7 @@ class StickerProject {
     required this.trim,
     this.audio = AudioSelection.none,
     this.backgroundArgb = Mp4Spec.defaultBackgroundArgb,
+    this.overlayPath,
   });
 
   final SourceMedia source;
@@ -19,6 +20,10 @@ class StickerProject {
   final TrimWindow trim;
   final AudioSelection audio;
   final int backgroundArgb;
+
+  /// PNG transparente del mismo tamaño que el sticker (texto) que se
+  /// superpone encima, o `null` si no hay.
+  final String? overlayPath;
 
   /// Ruta y punto de inicio reales del audio a mezclar, o `null` si no hay.
   ({String path, Duration start})? get resolvedAudio {
