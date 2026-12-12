@@ -164,10 +164,90 @@ void main() {
       expect(valueAfter(args, '-vf'), contains('crop=200:200:50:0'));
     });
 
-    test('bandeja 96×96 desde el inicio de la ventana', () {
+    test('bandeja 96×96 en 8 bits desde el inicio de la ventana', () {
       final args = FfmpegArgs.trayPng(videoProject(), output: 't.png');
       expect(valueAfter(args, '-ss'), '1.000');
       expect(valueAfter(args, '-vf'), contains('scale=96:96'));
+      expect(valueAfter(args, '-vf'), endsWith('format=rgb24'));
+    });
+  });
+
+  group('sonido del sticker', () {
+    test('sin audio no hay sonido', () {
+      expect(FfmpegArgs.stickerSound(videoProject(), output: 's.opus'), isNull);
+    });
+
+    test('Opus mono 48 kHz 32 kbps, normalizado y sin metadatos', () {
+      final args = FfmpegArgs.stickerSound(
+        videoProject(
+          audio: const AudioSelection(type: AudioSourceType.original),
+        ),
+        output: 's.opus',
+      )!;
+      expect(valueAfter(args, '-map'), '0:a:0');
+      expect(valueAfter(args, '-c:a'), 'libopus');
+      expect(valueAfter(args, '-ac'), '1');
+      expect(valueAfter(args, '-ar'), '48000');
+      expect(valueAfter(args, '-b:a'), '32k');
+      expect(valueAfter(args, '-af'), contains('loudnorm'));
+      expect(valueAfter(args, '-map_metadata'), '-1');
+      expect(args, contains('-vn'));
+      expect(valueAfter(args, '-ss'), '1.000');
+      expect(args.last, 's.opus');
+    });
+
+    test('un clip de 10 s se recorta a 9,9 s (límite de WhatsApp)', () {
+      final args = FfmpegArgs.stickerSound(
+        videoProject(
+          duration: const Duration(seconds: 20),
+          length: const Duration(seconds: 10),
+          audio: const AudioSelection(type: AudioSourceType.original),
+        ),
+        output: 's.opus',
+      )!;
+      expect(valueAfter(args, '-t'), '9.900');
+    });
+
+    test('desfase positivo desde 0: silencio al inicio', () {
+      final args = FfmpegArgs.stickerSound(
+        imageProject(
+          audio: const AudioSelection(
+            type: AudioSourceType.file,
+            path: 'a.m4a',
+            offset: Duration(milliseconds: 250),
+          ),
+        ),
+        output: 's.opus',
+      )!;
+      expect(valueAfter(args, '-i'), 'a.m4a');
+      expect(valueAfter(args, '-af'), startsWith('adelay=250:all=1'));
+    });
+  });
+
+  group('privacidad', () {
+    test('ninguna salida copia metadatos de la fuente (GPS, modelo)', () {
+      final outputs = [
+        FfmpegArgs.mp4(
+          videoProject(),
+          output: 'o.mp4',
+          videoEncoder: 'h264_videotoolbox',
+        ),
+        FfmpegArgs.animatedWebp(
+          gifProject(),
+          output: 's.webp',
+          params: const WebpParams(
+            fps: 10,
+            quality: 60,
+            duration: Duration(seconds: 4),
+          ),
+        ),
+        FfmpegArgs.staticWebp(imageProject(), output: 's.webp', quality: 70),
+        FfmpegArgs.trayPng(videoProject(), output: 't.png'),
+      ];
+      for (final args in outputs) {
+        expect(valueAfter(args, '-map_metadata'), '-1', reason: '$args');
+        expect(valueAfter(args, '-map_chapters'), '-1', reason: '$args');
+      }
     });
   });
 }

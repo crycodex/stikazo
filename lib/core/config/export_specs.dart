@@ -68,8 +68,26 @@ abstract final class StaticWebpSpec {
 /// Pack de stickers de WhatsApp.
 abstract final class StickerPackSpec {
   static const int trayIconSize = 96;
+
+  /// Límite del plugin/WhatsApp para el PNG de bandeja.
+  static const int trayMaxBytes = 50 * 1024;
   static const int minStickers = 3;
   static const int maxStickers = 30;
+}
+
+/// Sonido de cada sticker del pack (API oficial, WhatsApp/stickers
+/// 2026-12-10): Ogg Opus, mono, ≤ 10 s y ≤ 1 MB.
+abstract final class StickerSoundSpec {
+  static const String extension = 'opus';
+  static const int sampleRate = 48000;
+  static const int bitrateKbps = 32;
+  static const int maxBytes = 1000000;
+
+  /// Un poco menos de 10 s: margen para el pre-skip de Opus.
+  static const Duration maxDuration = Duration(milliseconds: 9900);
+
+  /// Normalización de volumen recomendada por WhatsApp.
+  static const String loudnorm = 'loudnorm=I=-16:TP=-1.5:LRA=11';
 }
 
 /// Límites de entrada.

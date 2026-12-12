@@ -51,3 +51,17 @@ Están en `export_specs.dart`. Fuentes: el README del injector y la API oficial.
 - Cómo detectamos que WhatsApp está instalado:
   - `url_launcher.canLaunchUrl('whatsapp://send')` en ambas plataformas.
   - En Android 11+ además hacen falta `<queries>` para `com.whatsapp` y `com.whatsapp.w4b` (ya en el manifest).
+
+## Actualización 2026-12-12: sonidos en packs de terceros (API oficial)
+
+Desde el **2026-12-10** WhatsApp acepta un sonido opcional por sticker en packs de terceros ([WhatsApp/stickers#1163](https://github.com/WhatsApp/stickers/issues/1163), commit `834353f`, [wiki Sticker Sounds](https://github.com/WhatsApp/stickers/wiki/Sticker-Sounds)).
+
+- **Versiones mínimas:** WhatsApp Android 2.26.48.10+ e iOS 2.26.48.23+. Las versiones anteriores agregan el pack sin sonido.
+- **Formato:** `.opus` (Ogg Opus, recomendado) o `.m4a` sin edit list; ≤ 10 s; ≤ 1 MB (se recomiendan ≤ 100 KB); mono y con volumen normalizado.
+- **Rechazo total:** si un sonido no cumple, WhatsApp rechaza el pack entero.
+- **iOS:** campo `sound_data` (base64) en cada sticker del JSON que va al portapapeles.
+- **Android:** columna `sticker_sound_file_name` en el ContentProvider; el archivo se entrega por `stickers_asset/{id}/{nombre}`. El nombre no puede pasar de 128 caracteres.
+
+**Decisión:** `whatsapp_stickers_injector` 1.2.0 no lo soporta todavía, así que lo copiamos en `packages/whatsapp_stickers_injector` (MIT) y le agregamos sonido: `addSticker(..., sound:)` en Dart, `sound_data` en iOS, y la columna más la entrega del archivo en Android. En Android cada sonido se expone con un alias corto (`sound_N.opus`), porque el plugin usa la ruta completa del archivo como nombre y superaría los 128 caracteres. Stikazo genera `sticker.opus` (mono, 48 kHz, 32 kbps, `loudnorm`, ≤ 9,9 s y sin metadatos).
+
+**Cuándo volver al paquete de pub.dev:** cuando publiquen una versión con sonidos. En ese momento se borra `packages/` y se cambia la dependencia.

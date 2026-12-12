@@ -392,13 +392,13 @@ abstract class AppLocalizations {
   /// No description provided for @packTitle.
   ///
   /// In es, this message translates to:
-  /// **'Pack de WhatsApp (sin sonido)'**
+  /// **'Pack de WhatsApp con sonido'**
   String get packTitle;
 
   /// No description provided for @packBody.
   ///
   /// In es, this message translates to:
-  /// **'Funciona hoy en cualquier WhatsApp. Los stickers de este pack no tienen sonido.'**
+  /// **'Tus stickers suenan al tocarlos en WhatsApp 2.26.48 o superior. En versiones anteriores llegan sin sonido.'**
   String get packBody;
 
   /// No description provided for @packAnimatedCount.
@@ -452,49 +452,49 @@ abstract class AppLocalizations {
   /// No description provided for @guideIntro.
   ///
   /// In es, this message translates to:
-  /// **'WhatsApp no deja que otras apps agreguen stickers con sonido. Por eso Stikazo te prepara el clip y tú lo conviertes en sticker desde WhatsApp en tres pasos:'**
+  /// **'La forma más simple: envía tus stickers como pack. Suenan al tocarlos.'**
   String get guideIntro;
 
   /// No description provided for @guideIos1.
   ///
   /// In es, this message translates to:
-  /// **'Toca «Guardar en galería».'**
+  /// **'Crea al menos 3 stickers (los animados van en un pack y los de imagen en otro).'**
   String get guideIos1;
 
   /// No description provided for @guideIos2.
   ///
   /// In es, this message translates to:
-  /// **'En WhatsApp, abre un chat → stickers → Crear.'**
+  /// **'Toca «Enviar pack animado» y confirma en WhatsApp.'**
   String get guideIos2;
 
   /// No description provided for @guideIos3.
   ///
   /// In es, this message translates to:
-  /// **'Elige el clip de Stikazo y envíalo. ¡Suena al tocarlo!'**
+  /// **'En un chat, toca el sticker: suena.'**
   String get guideIos3;
 
   /// No description provided for @guideAndroid1.
   ///
   /// In es, this message translates to:
-  /// **'Toca «Guardar en galería».'**
+  /// **'Crea al menos 3 stickers (los animados van en un pack y los de imagen en otro).'**
   String get guideAndroid1;
 
   /// No description provided for @guideAndroid2.
   ///
   /// In es, this message translates to:
-  /// **'En WhatsApp, abre un chat → emoji → stickers → Crear.'**
+  /// **'Toca «Enviar pack animado» y confirma en WhatsApp.'**
   String get guideAndroid2;
 
   /// No description provided for @guideAndroid3.
   ///
   /// In es, this message translates to:
-  /// **'Elige el clip de Stikazo y envíalo.'**
+  /// **'En un chat, toca el sticker: suena.'**
   String get guideAndroid3;
 
   /// No description provided for @guideNoFeature.
   ///
   /// In es, this message translates to:
-  /// **'¿No ves la opción de crear stickers con video? WhatsApp la está activando de a poco. Mientras tanto, guarda el clip o usa el pack sin sonido.'**
+  /// **'¿Llegan sin sonido? Actualiza WhatsApp a la versión 2.26.48 o superior y vuelve a enviar el pack.'**
   String get guideNoFeature;
 
   /// No description provided for @guideWhatsAppMissing.
@@ -544,6 +544,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Algo salió mal. Inténtalo de nuevo.'**
   String get errorUnknown;
+
+  /// No description provided for @errorPackNotEnough.
+  ///
+  /// In es, this message translates to:
+  /// **'WhatsApp pide al menos 3 stickers válidos por pack.'**
+  String get errorPackNotEnough;
+
+  /// No description provided for @errorPackAlreadyAdded.
+  ///
+  /// In es, this message translates to:
+  /// **'Este pack ya está en tu WhatsApp. Crea un sticker nuevo para enviar uno actualizado.'**
+  String get errorPackAlreadyAdded;
+
+  /// No description provided for @errorPackCancelled.
+  ///
+  /// In es, this message translates to:
+  /// **'No se agregó el pack.'**
+  String get errorPackCancelled;
+
+  /// No description provided for @errorPackInvalid.
+  ///
+  /// In es, this message translates to:
+  /// **'Uno de los stickers o su sonido no cumple los límites de WhatsApp. Bórralo y vuelve a intentar.'**
+  String get errorPackInvalid;
 }
 
 class _AppLocalizationsDelegate

@@ -12,6 +12,7 @@ class Creation {
     required this.hasAudio,
     required this.animatedWebp,
     required this.hasWebp,
+    this.hasSound = false,
   });
 
   factory fromJson(String directory, Map<String, Object?> json) => Creation(
@@ -22,11 +23,13 @@ class Creation {
     hasAudio: json['hasAudio']! as bool,
     animatedWebp: json['animatedWebp']! as bool,
     hasWebp: json['hasWebp']! as bool,
+    hasSound: json['hasSound'] as bool? ?? false,
   );
 
   static const mp4Name = 'sticker.mp4';
   static const webpName = 'sticker.webp';
   static const trayName = 'tray.png';
+  static const soundName = 'sticker.opus';
   static const metaName = 'meta.json';
 
   final String id;
@@ -41,9 +44,13 @@ class Creation {
   /// `false` si el WebP no cupo en el límite de WhatsApp.
   final bool hasWebp;
 
+  /// `true` si hay `sticker.opus` para el pack con sonido.
+  final bool hasSound;
+
   String get mp4Path => p.join(directory, mp4Name);
   String get webpPath => p.join(directory, webpName);
   String get trayPath => p.join(directory, trayName);
+  String get soundPath => p.join(directory, soundName);
 
   Map<String, Object?> toJson() => {
     'id': id,
@@ -52,5 +59,6 @@ class Creation {
     'hasAudio': hasAudio,
     'animatedWebp': animatedWebp,
     'hasWebp': hasWebp,
+    'hasSound': hasSound,
   };
 }

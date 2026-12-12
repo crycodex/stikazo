@@ -10,14 +10,25 @@
   "homeNoCreations": "Todavía no tienes stickers. Crea el primero.",
   "homeHowTo": "Cómo usarlo en WhatsApp",
   "loadingMedia": "Preparando el archivo…",
-
   "editorTitle": "Editar sticker",
   "editorFrameHint": "Pellizca para hacer zoom y arrastra para encuadrar",
   "editorDuration": "Duración",
   "editorSeconds": "{seconds} s",
-  "@editorSeconds": { "placeholders": { "seconds": { "type": "int" } } },
+  "@editorSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "editorStart": "Inicio: {time}",
-  "@editorStart": { "placeholders": { "time": { "type": "String" } } },
+  "@editorStart": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "editorAudio": "Audio",
   "audioOriginal": "Original",
   "audioFile": "Archivo",
@@ -27,22 +38,41 @@
   "audioRecord": "Grabar",
   "audioStop": "Detener",
   "audioRecording": "Grabando… {seconds} s / {max} s",
-  "@audioRecording": { "placeholders": { "seconds": { "type": "int" }, "max": { "type": "int" } } },
+  "@audioRecording": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "audioReRecord": "Volver a grabar",
   "audioFragmentStart": "El audio empieza en: {time}",
-  "@audioFragmentStart": { "placeholders": { "time": { "type": "String" } } },
+  "@audioFragmentStart": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "audioOffset": "Sincronía: {ms} ms",
-  "@audioOffset": { "placeholders": { "ms": { "type": "int" } } },
+  "@audioOffset": {
+    "placeholders": {
+      "ms": {
+        "type": "int"
+      }
+    }
+  },
   "audioOffsetHint": "Positivo: el sonido llega más tarde",
   "editorCreate": "Crear sticker",
-
   "exportTitle": "Creando tu sticker",
   "exportStageVideo": "Video con sonido (MP4)",
   "exportStageSticker": "Sticker sin sonido (WebP)",
   "exportStageTray": "Últimos detalles",
   "exportCancel": "Cancelar",
   "exportBack": "Volver",
-
   "creationTitle": "Tu sticker",
   "creationSaveToGallery": "Guardar en galería",
   "creationSaved": "Guardado en la galería.",
@@ -53,41 +83,69 @@
   "creationDeleteYes": "Borrar",
   "creationDeleteNo": "Cancelar",
   "creationWebpReduced": "Para que el sticker sin sonido pese menos de 500 KB bajamos: {steps}.",
-  "@creationWebpReduced": { "placeholders": { "steps": { "type": "String" } } },
+  "@creationWebpReduced": {
+    "placeholders": {
+      "steps": {
+        "type": "String"
+      }
+    }
+  },
   "reductionFps": "fotogramas por segundo",
   "reductionQuality": "calidad",
   "reductionDuration": "duración",
   "creationSoftwareEncoder": "Tu teléfono no aceptó el codificador rápido; usamos uno más lento.",
-
-  "packTitle": "Pack de WhatsApp (sin sonido)",
-  "packBody": "Funciona hoy en cualquier WhatsApp. Los stickers de este pack no tienen sonido.",
+  "packTitle": "Pack de WhatsApp con sonido",
+  "packBody": "Tus stickers suenan al tocarlos en WhatsApp 2.26.48 o superior. En versiones anteriores llegan sin sonido.",
   "packAnimatedCount": "Animados: {count}",
-  "@packAnimatedCount": { "placeholders": { "count": { "type": "int" } } },
+  "@packAnimatedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "packStaticCount": "Estáticos: {count}",
-  "@packStaticCount": { "placeholders": { "count": { "type": "int" } } },
+  "@packStaticCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "packNeedMore": "WhatsApp pide al menos {min} stickers por pack. Te faltan {missing}.",
-  "@packNeedMore": { "placeholders": { "min": { "type": "int" }, "missing": { "type": "int" } } },
+  "@packNeedMore": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
   "packSendAnimated": "Enviar pack animado",
   "packSendStatic": "Enviar pack estático",
   "packSent": "Listo. Revisa WhatsApp para confirmar el pack.",
   "creationNoWebp": "Este sticker no cupo en 500 KB, así que no entra en el pack sin sonido. El MP4 sí está listo.",
-
   "guideTitle": "Cómo usarlo en WhatsApp",
-  "guideIntro": "WhatsApp no deja que otras apps agreguen stickers con sonido. Por eso Stikazo te prepara el clip y tú lo conviertes en sticker desde WhatsApp en tres pasos:",
-  "guideIos1": "Toca «Guardar en galería».",
-  "guideIos2": "En WhatsApp, abre un chat → stickers → Crear.",
-  "guideIos3": "Elige el clip de Stikazo y envíalo. ¡Suena al tocarlo!",
-  "guideAndroid1": "Toca «Guardar en galería».",
-  "guideAndroid2": "En WhatsApp, abre un chat → emoji → stickers → Crear.",
-  "guideAndroid3": "Elige el clip de Stikazo y envíalo.",
-  "guideNoFeature": "¿No ves la opción de crear stickers con video? WhatsApp la está activando de a poco. Mientras tanto, guarda el clip o usa el pack sin sonido.",
+  "guideIntro": "La forma más simple: envía tus stickers como pack. Suenan al tocarlos.",
+  "guideIos1": "Crea al menos 3 stickers (los animados van en un pack y los de imagen en otro).",
+  "guideIos2": "Toca «Enviar pack animado» y confirma en WhatsApp.",
+  "guideIos3": "En un chat, toca el sticker: suena.",
+  "guideAndroid1": "Crea al menos 3 stickers (los animados van en un pack y los de imagen en otro).",
+  "guideAndroid2": "Toca «Enviar pack animado» y confirma en WhatsApp.",
+  "guideAndroid3": "En un chat, toca el sticker: suena.",
+  "guideNoFeature": "¿Llegan sin sonido? Actualiza WhatsApp a la versión 2.26.48 o superior y vuelve a enviar el pack.",
   "guideWhatsAppMissing": "No encontramos WhatsApp en este teléfono.",
-
   "errorPermissionDenied": "Necesitamos permiso para continuar. Puedes darlo en Ajustes.",
   "errorFileTooLong": "El archivo es demasiado largo. Elige uno más corto.",
   "errorUnsupportedCodec": "No podemos leer este archivo. Prueba con otro formato.",
   "errorWhatsAppMissing": "No encontramos WhatsApp en este teléfono.",
   "errorEncoding": "No pudimos crear el video en este teléfono. Prueba con otro archivo.",
   "errorPack": "WhatsApp no aceptó el pack. Inténtalo de nuevo.",
-  "errorUnknown": "Algo salió mal. Inténtalo de nuevo."
+  "errorUnknown": "Algo salió mal. Inténtalo de nuevo.",
+  "errorPackNotEnough": "WhatsApp pide al menos 3 stickers válidos por pack.",
+  "errorPackAlreadyAdded": "Este pack ya está en tu WhatsApp. Crea un sticker nuevo para enviar uno actualizado.",
+  "errorPackCancelled": "No se agregó el pack.",
+  "errorPackInvalid": "Uno de los stickers o su sonido no cumple los límites de WhatsApp. Bórralo y vuelve a intentar."
 }

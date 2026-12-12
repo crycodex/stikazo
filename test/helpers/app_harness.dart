@@ -22,6 +22,13 @@ Future<void> pumpWithRouter(
       GoRoute(path: '/', builder: (_, _) => const Text('home')),
       GoRoute(path: '/start', builder: (_, _) => initial),
       GoRoute(
+        path: '/editor',
+        builder: (_, state) {
+          pushed?['editor'] = state.extra;
+          return const Text('editor-route');
+        },
+      ),
+      GoRoute(
         path: '/export',
         builder: (_, state) {
           pushed?['export'] = state.extra;

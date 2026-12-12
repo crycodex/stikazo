@@ -16,6 +16,8 @@ Stikazo procesa todo en el dispositivo: recorte 1:1, recorte temporal de 5/10 s,
 
 Fork `sk3llo/ffmpeg_kit_flutter`: FFmpeg 9.1, publicado el 2026-11-20, 9 variantes con la misma API de Dart. Pide Flutter ≥ 3.41 y Dart ^3.11.
 
+> **Corrección (2026-12-05, iPhone real):** el README del fork dice FFmpeg 9.1, pero el binario de iOS que se carga con `_full` 3.0.0 es FFmpeg **8.0**. El log muestra `ffmpeg-kit-flutter-ios-custom-arm64-8.0.0` y librerías `Lavc62`/`Lavf62`. Los comandos de la app funcionan igual en 8.0 (MP4, WebP y PNG verificados en el teléfono). Las pruebas de escritorio usan el FFmpeg 9 de Homebrew, así que una opción nueva de la 9 podría pasar en el Mac y fallar en el teléfono: hay que evitar opciones exclusivas de 9.x.
+
 | Variante | Licencia | libwebp | VideoToolbox iOS | MediaCodec Android | ¿Sirve? |
 |---|---|---|---|---|---|
 | `_min` 4.0.0 | LGPL | ❌ | ✅ | ✅ | Sin WebP |

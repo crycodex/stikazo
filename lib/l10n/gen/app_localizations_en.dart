@@ -171,11 +171,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your phone rejected the fast encoder; we used a slower one.';
 
   @override
-  String get packTitle => 'WhatsApp pack (no sound)';
+  String get packTitle => 'WhatsApp pack with sound';
 
   @override
   String get packBody =>
-      'Works today on any WhatsApp. Stickers in this pack have no sound.';
+      'Your stickers play their sound when tapped on WhatsApp 2.26.48 or later. Older versions add them without sound.';
 
   @override
   String packAnimatedCount(int count) {
@@ -210,31 +210,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guideIntro =>
-      'WhatsApp doesn\'t let other apps add stickers with sound. Stikazo prepares the clip and you turn it into a sticker inside WhatsApp in three steps:';
+      'The simplest way: send your stickers as a pack. They play when tapped.';
 
   @override
-  String get guideIos1 => 'Tap \"Save to gallery\".';
+  String get guideIos1 =>
+      'Create at least 3 stickers (animated ones go in one pack, image ones in another).';
 
   @override
-  String get guideIos2 => 'In WhatsApp, open a chat → stickers → Create.';
+  String get guideIos2 => 'Tap \"Send animated pack\" and confirm in WhatsApp.';
 
   @override
-  String get guideIos3 =>
-      'Pick the Stikazo clip and send it. It plays when tapped!';
+  String get guideIos3 => 'In a chat, tap the sticker: it plays.';
 
   @override
-  String get guideAndroid1 => 'Tap \"Save to gallery\".';
+  String get guideAndroid1 =>
+      'Create at least 3 stickers (animated ones go in one pack, image ones in another).';
 
   @override
   String get guideAndroid2 =>
-      'In WhatsApp, open a chat → emoji → stickers → Create.';
+      'Tap \"Send animated pack\" and confirm in WhatsApp.';
 
   @override
-  String get guideAndroid3 => 'Pick the Stikazo clip and send it.';
+  String get guideAndroid3 => 'In a chat, tap the sticker: it plays.';
 
   @override
   String get guideNoFeature =>
-      'Don\'t see the option to create stickers from video? WhatsApp is rolling it out gradually. Meanwhile, save the clip or use the silent pack.';
+      'No sound? Update WhatsApp to 2.26.48 or later and send the pack again.';
 
   @override
   String get guideWhatsAppMissing =>
@@ -264,4 +265,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get errorPackNotEnough =>
+      'WhatsApp needs at least 3 valid stickers per pack.';
+
+  @override
+  String get errorPackAlreadyAdded =>
+      'This pack is already in your WhatsApp. Create a new sticker to send an updated one.';
+
+  @override
+  String get errorPackCancelled => 'The pack wasn\'t added.';
+
+  @override
+  String get errorPackInvalid =>
+      'One of the stickers or its sound doesn\'t meet WhatsApp\'s limits. Delete it and try again.';
 }

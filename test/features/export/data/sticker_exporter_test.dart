@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:stikazo/core/config/export_specs.dart';
 import 'package:stikazo/core/errors/app_failure.dart';
 import 'package:stikazo/core/ffmpeg/webp_reducer.dart';
+import 'package:stikazo/features/audio/domain/audio_selection.dart';
 import 'package:stikazo/features/export/data/sticker_exporter.dart';
 import 'package:stikazo/features/library/data/creations_store.dart';
 
@@ -88,6 +89,30 @@ void main() {
       expect(result.webpReduction!.applied, isNotEmpty);
     },
   );
+
+  test('con audio: genera sticker.opus y marca hasSound', () async {
+    final runner = FakeRunner();
+    final exporter = StickerExporter(runner: runner, store: store, isIOS: true);
+    final result = await exporter.export(
+      videoProject(audio: const AudioSelection(type: AudioSourceType.original)),
+    );
+    expect(result.creation.hasSound, isTrue);
+    expect(File(result.creation.soundPath).existsSync(), isTrue);
+    expect(runner.calls.last, contains('libopus'));
+    final saved = (await store.list()).single;
+    expect(saved.hasSound, isTrue);
+  });
+
+  test('sin audio: no hay sonido', () async {
+    final exporter = StickerExporter(
+      runner: FakeRunner(),
+      store: store,
+      isIOS: true,
+    );
+    final result = await exporter.export(videoProject());
+    expect(result.creation.hasSound, isFalse);
+    expect(File(result.creation.soundPath).existsSync(), isFalse);
+  });
 
   test('imagen: WebP estático', () async {
     final exporter = StickerExporter(

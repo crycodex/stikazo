@@ -172,11 +172,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Tu teléfono no aceptó el codificador rápido; usamos uno más lento.';
 
   @override
-  String get packTitle => 'Pack de WhatsApp (sin sonido)';
+  String get packTitle => 'Pack de WhatsApp con sonido';
 
   @override
   String get packBody =>
-      'Funciona hoy en cualquier WhatsApp. Los stickers de este pack no tienen sonido.';
+      'Tus stickers suenan al tocarlos en WhatsApp 2.26.48 o superior. En versiones anteriores llegan sin sonido.';
 
   @override
   String packAnimatedCount(int count) {
@@ -211,31 +211,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guideIntro =>
-      'WhatsApp no deja que otras apps agreguen stickers con sonido. Por eso Stikazo te prepara el clip y tú lo conviertes en sticker desde WhatsApp en tres pasos:';
+      'La forma más simple: envía tus stickers como pack. Suenan al tocarlos.';
 
   @override
-  String get guideIos1 => 'Toca «Guardar en galería».';
+  String get guideIos1 =>
+      'Crea al menos 3 stickers (los animados van en un pack y los de imagen en otro).';
 
   @override
-  String get guideIos2 => 'En WhatsApp, abre un chat → stickers → Crear.';
+  String get guideIos2 => 'Toca «Enviar pack animado» y confirma en WhatsApp.';
 
   @override
-  String get guideIos3 =>
-      'Elige el clip de Stikazo y envíalo. ¡Suena al tocarlo!';
+  String get guideIos3 => 'En un chat, toca el sticker: suena.';
 
   @override
-  String get guideAndroid1 => 'Toca «Guardar en galería».';
+  String get guideAndroid1 =>
+      'Crea al menos 3 stickers (los animados van en un pack y los de imagen en otro).';
 
   @override
   String get guideAndroid2 =>
-      'En WhatsApp, abre un chat → emoji → stickers → Crear.';
+      'Toca «Enviar pack animado» y confirma en WhatsApp.';
 
   @override
-  String get guideAndroid3 => 'Elige el clip de Stikazo y envíalo.';
+  String get guideAndroid3 => 'En un chat, toca el sticker: suena.';
 
   @override
   String get guideNoFeature =>
-      '¿No ves la opción de crear stickers con video? WhatsApp la está activando de a poco. Mientras tanto, guarda el clip o usa el pack sin sonido.';
+      '¿Llegan sin sonido? Actualiza WhatsApp a la versión 2.26.48 o superior y vuelve a enviar el pack.';
 
   @override
   String get guideWhatsAppMissing =>
@@ -266,4 +267,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get errorUnknown => 'Algo salió mal. Inténtalo de nuevo.';
+
+  @override
+  String get errorPackNotEnough =>
+      'WhatsApp pide al menos 3 stickers válidos por pack.';
+
+  @override
+  String get errorPackAlreadyAdded =>
+      'Este pack ya está en tu WhatsApp. Crea un sticker nuevo para enviar uno actualizado.';
+
+  @override
+  String get errorPackCancelled => 'No se agregó el pack.';
+
+  @override
+  String get errorPackInvalid =>
+      'Uno de los stickers o su sonido no cumple los límites de WhatsApp. Bórralo y vuelve a intentar.';
 }

@@ -1,0 +1,252 @@
+//
+// Copyright (c) WhatsApp Inc. and its affiliates.
+// All rights reserved.
+//
+// This source code is licensed under the BSD-style license found in the
+// LICENSE file in the root directory of this source tree.
+//
+
+import UIKit
+
+/**
+ *  Represents a variety of errors related to stickers.
+ */
+enum StickerPackError: Error {
+    case fileNotFound
+    case emptyString
+    case unsupportedImageFormat(String)
+    case imageTooBig(Int64)
+    case incorrectImageSize(CGSize)
+    case animatedImagesNotSupported
+    case staticStickerInAnimatedPack
+    case invalidAnimation
+    case stickersNumOutsideAllowableRange
+    case stringTooLong
+    case tooManyEmojis
+    case unsupportedSoundFormat(String)
+    case soundTooBig(Int64)
+}
+
+/**
+ *  Main class that handles sticker packs, a set of stickers.
+ */
+class StickerPack {
+
+    let identifier: String
+    let name: String
+    let publisher: String
+    let trayImage: ImageData
+    let publisherWebsite: String?
+    let privacyPolicyWebsite: String?
+    let licenseAgreementWebsite: String?
+
+    /// nil = auto-detect: the pack is animated when any of its stickers is.
+    private let requestedAnimatedStickerPack: Bool?
+
+    var stickers: [Sticker]
+
+    /// Whether this pack is sent to WhatsApp as an animated sticker pack.
+    var animated: Bool {
+        return requestedAnimatedStickerPack ?? stickers.contains { $0.imageData.animated }
+    }
+
+    var bytesSize: Int64 {
+        var totalBytes: Int64 = Int64(name.utf8.count + publisher.utf8.count + trayImage.data.count)
+        stickers.forEach { totalBytes += $0.bytesSize }
+        return totalBytes
+    }
+
+    var formattedSize: String {
+        return ByteCountFormatter.string(fromByteCount: bytesSize, countStyle: .file)
+    }
+
+    /**
+     *  Initializes a sticker pack with a name, publisher and tray image name.
+     *
+     *  - Parameter name: title of the sticker pack
+     *  - Parameter publisher: publisher of the sticker pack
+     *  - Parameter publisherWebsite: website of publisher
+     *  - Parameter privacyPolicyWebsite: website of privacy policy
+     *  - Parameter licenseAgreementWebsite: website of license agreement
+     *  - Parameter animatedStickerPack: true for an animated pack, false for a static one, nil to detect from the stickers
+     *
+     *  - Throws:
+     - .emptyString if the name and publisher are empty strings
+     - .stringTooLong if the name and publisher are more than 128 character
+     - .fileNotFound if tray image file has not been found
+     - .unsupportedImageFormat if tray image file is not png or webp
+     - .imageTooBig if the image file size is above the supported limit (100KB)
+     - .incorrectImageSize if the tray image is not within the allowed size
+     - .animatedImagesNotSupported if the tray image is animated
+     */
+    init(identifier: String, name: String, publisher: String, trayImageFileName: String, publisherWebsite: String?, privacyPolicyWebsite: String?, licenseAgreementWebsite: String?, animatedStickerPack: Bool? = nil) throws {
+        guard !name.isEmpty && !publisher.isEmpty && !identifier.isEmpty else {
+            throw StickerPackError.emptyString
+        }
+
+        guard name.count <= Limits.MaxCharLimit128 && publisher.count <= Limits.MaxCharLimit128 && identifier.count <= Limits.MaxCharLimit128 else {
+            throw StickerPackError.stringTooLong
+        }
+
+        self.identifier = identifier
+        self.name = name
+        self.publisher = publisher
+
+        let trayCompliantImageData: ImageData = try ImageData.imageDataIfCompliant(contentsOfFile: trayImageFileName, isTray: true)
+        self.trayImage = trayCompliantImageData
+
+        stickers = []
+
+        self.publisherWebsite = publisherWebsite
+        self.privacyPolicyWebsite = privacyPolicyWebsite
+        self.licenseAgreementWebsite = licenseAgreementWebsite
+        self.requestedAnimatedStickerPack = animatedStickerPack
+    }
+
+    /**
+     *  Initializes a sticker pack with a name, publisher and tray image data.
+     *
+     *  - Paramter identifier: identifier of the sticker pack
+     *  - Parameter name: title of the sticker pack
+     *  - Parameter publisher: publisher of the sticker pack
+     *  - Parameter trayImagePNGData: the PNG data of the tray image
+     *  - Parameter publisherWebsite: website of publisher
+     *  - Parameter privacyPolicyWebsite: website of privacy policy
+     *  - Parameter licenseAgreementWebsite: website of license agreement
+     *  - Parameter animatedStickerPack: true for an animated pack, false for a static one, nil to detect from the stickers
+     *
+     *  - Throws:
+     - .emptyString if any string parameter is empty
+     - .stringTooLong if any string is too long
+     - .imageTooBig if the tray image file size is above the supported limit (100KB)
+     - .incorrectImageSize if the tray image is not within the allowed size
+     - .animatedImagesNotSupported if the tray image is animated
+     */
+    init(identifier: String, name: String, publisher: String, trayImagePNGData: Data, publisherWebsite: String?, privacyPolicyWebsite: String?, licenseAgreementWebsite: String?, animatedStickerPack: Bool? = nil) throws {
+        guard !name.isEmpty && !publisher.isEmpty && !identifier.isEmpty else {
+            throw StickerPackError.emptyString
+        }
+
+        guard name.count <= Limits.MaxCharLimit128 && publisher.count <= Limits.MaxCharLimit128 && identifier.count <= Limits.MaxCharLimit128 else {
+            throw StickerPackError.stringTooLong
+        }
+
+        self.identifier = identifier
+        self.name = name
+        self.publisher = publisher
+
+        let trayCompliantImageData: ImageData = try ImageData.imageDataIfCompliant(rawData: trayImagePNGData, extensionType: .png, isTray: true)
+        self.trayImage = trayCompliantImageData
+
+        stickers = []
+
+        self.publisherWebsite = publisherWebsite
+        self.privacyPolicyWebsite = privacyPolicyWebsite
+        self.licenseAgreementWebsite = licenseAgreementWebsite
+        self.requestedAnimatedStickerPack = animatedStickerPack
+    }
+
+    /**
+     *  Adds a sticker to the current sticker pack.
+     *
+     *  - Parameter filename: file name of the sticker (png or webp).
+     *  - Parameter emojis: emojis associated with the sticker.
+     *
+     *  - Throws:
+     - .stickersNumOutsideAllowableRange if current number of stickers is not withing limits
+     - All exceptions from Sticker(contentsOfFile:emojis:)
+     */
+    func addSticker(contentsOfFile filename: String, emojis: [String]?, soundFileName: String? = nil) throws {
+        guard stickers.count <= Limits.MaxStickersPerPack else {
+            throw StickerPackError.stickersNumOutsideAllowableRange
+        }
+
+        let sticker: Sticker = try Sticker(contentsOfFile: filename, emojis: emojis)
+        if let soundFileName = soundFileName, !soundFileName.isEmpty {
+            sticker.soundData = try StickerSound.soundDataIfCompliant(contentsOfFile: soundFileName)
+        }
+
+        stickers.append(sticker)
+    }
+
+    /**
+     *  Adds a sticker to the current sticker pack.
+     *
+     *  - Parameter imageData: image data of the sticker
+     *  - Parameter type: extension type of the data (png or webp)
+     *  - Parameter emojis: emojis associated with the sticker.
+     *
+     *  - Throws:
+     - .stickersNumOutsideAllowableRange if current number of stickers is not withing limits
+     - All exceptions from Sticker(imageData:type:emojis:)
+     */
+    func addSticker(imageData: Data, type: ImageDataExtension, emojis: [String]?) throws {
+        guard stickers.count <= Limits.MaxStickersPerPack else {
+            throw StickerPackError.stickersNumOutsideAllowableRange
+        }
+
+        let sticker: Sticker = try Sticker(imageData: imageData, type: type, emojis: emojis)
+
+        stickers.append(sticker)
+    }
+
+    /**
+     *  Checks that the pack is entirely animated or entirely static. Call it once every sticker is added.
+     *
+     *  - Throws:
+     - .staticStickerInAnimatedPack if an animated pack contains a static sticker
+     - .animatedImagesNotSupported if a static pack contains an animated sticker
+     */
+    func verifyAnimation() throws {
+        let packIsAnimated = animated
+        for sticker in stickers where sticker.imageData.animated != packIsAnimated {
+            throw packIsAnimated ? StickerPackError.staticStickerInAnimatedPack : StickerPackError.animatedImagesNotSupported
+        }
+    }
+
+    /**
+     *  Sends current sticker pack to WhatsApp.
+     *
+     *  - Parameter completionHandler: block that gets called when the sticker pack has been wrapped
+     *    into a format that WhatsApp can read and WhatsApp is about to open. Called on the main
+     *    queue.
+     */
+    func sendToWhatsApp(completionHandler: @escaping (Bool) -> Void) {
+        StickerPackManager.queue.async {
+            var json: [String: Any] = [:]
+            json["identifier"] = self.identifier
+            json["name"] = self.name
+            json["publisher"] = self.publisher
+            if self.animated {
+                json["animated_sticker_pack"] = true
+            }
+            json["tray_image"] = self.trayImage.image!.pngData()?.base64EncodedString()
+
+            var stickersArray: [[String: Any]] = []
+            for sticker in self.stickers {
+                var stickerDict: [String: Any] = [:]
+
+                if let imageData = sticker.imageData.webpData {
+                    stickerDict["image_data"] = imageData.base64EncodedString()
+                } else {
+                    continue
+                }
+
+                stickerDict["emojis"] = sticker.emojis
+
+                // Optional sticker sound: Ogg Opus or M4A bytes, base64-encoded.
+                if let soundData = sticker.soundData {
+                    stickerDict["sound_data"] = soundData.base64EncodedString()
+                }
+
+                stickersArray.append(stickerDict)
+            }
+            json["stickers"] = stickersArray
+
+            let result = Interoperability.send(json: json)
+            DispatchQueue.main.async {
+                completionHandler(result)
+            }
+        }
+    }
+}

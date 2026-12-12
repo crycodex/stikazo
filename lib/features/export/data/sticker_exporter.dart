@@ -12,7 +12,7 @@ import 'package:stikazo/features/library/data/creations_store.dart';
 import 'package:stikazo/features/library/domain/creation.dart';
 
 /// Etapas de la exportación (para la barra de progreso).
-enum ExportStage { video, sticker, tray }
+enum ExportStage { video, sticker, tray, sound }
 
 /// Resultado de exportar.
 @immutable
@@ -153,6 +153,23 @@ class StickerExporter {
     if (!trayResult.success) throw EncodingFailure(trayResult.logs);
     onProgress?.call(ExportStage.tray, 1);
 
+    // 4. Sonido del sticker para el pack (Opus), si hay audio.
+    var hasSound = false;
+    final sound = p.join(dir, Creation.soundName);
+    final soundArgs = FfmpegArgs.stickerSound(project, output: sound);
+    if (soundArgs != null) {
+      final r = await _runner.run(
+        soundArgs,
+        expectedDuration: project.trim.length,
+        onProgress: (f) => onProgress?.call(ExportStage.sound, f),
+      );
+      _throwIfCancelled(r);
+      if (!r.success) throw EncodingFailure(r.logs);
+      final file = File(sound);
+      hasSound =
+          file.existsSync() && file.lengthSync() <= StickerSoundSpec.maxBytes;
+    }
+
     final creation = Creation(
       id: id,
       directory: dir,
@@ -161,6 +178,7 @@ class StickerExporter {
       hasAudio: project.resolvedAudio != null,
       animatedWebp: animated,
       hasWebp: hasWebp,
+      hasSound: hasSound,
     );
     await _store.save(creation);
     return ExportResult(

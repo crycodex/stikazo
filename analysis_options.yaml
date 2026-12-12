@@ -9,6 +9,7 @@ analyzer:
     - "**/*.g.dart"
     - "**/*.freezed.dart"
     - "lib/l10n/gen/**"
+    - "packages/**"
     - build/**
     - android/**
     - ios/**

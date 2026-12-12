@@ -34,10 +34,31 @@ final class CancelledFailure extends AppFailure {
   const new();
 }
 
-/// WhatsApp rechazó el pack (o hay menos de 3 stickers).
+/// Motivo por el que no se pudo enviar el pack.
+enum StickerPackProblem {
+  /// Menos de 3 stickers válidos.
+  notEnoughStickers,
+
+  /// WhatsApp ya tiene un pack idéntico.
+  alreadyAdded,
+
+  /// El usuario cerró el aviso de WhatsApp.
+  cancelled,
+
+  /// Un archivo no cumple tamaño, dimensiones o animación.
+  invalidSticker,
+
+  /// Cualquier otro error del plugin o de WhatsApp.
+  other,
+}
+
+/// WhatsApp no aceptó el pack.
 final class StickerPackFailure extends AppFailure {
-  const new(this.detail);
-  final String detail;
+  const new(this.problem, [this.detail]);
+  final StickerPackProblem problem;
+
+  /// Mensaje técnico del plugin (para logs, no para el usuario).
+  final String? detail;
 }
 
 final class UnknownFailure extends AppFailure {

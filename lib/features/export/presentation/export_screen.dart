@@ -30,7 +30,8 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
   static const Map<ExportStage, (double, double)> _weights = {
     ExportStage.video: (0.0, 0.6),
     ExportStage.sticker: (0.6, 0.35),
-    ExportStage.tray: (0.95, 0.05),
+    ExportStage.tray: (0.95, 0.02),
+    ExportStage.sound: (0.97, 0.03),
   };
 
   @override
@@ -74,7 +75,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
     final stageLabel = switch (_stage) {
       ExportStage.video => l10n.exportStageVideo,
       ExportStage.sticker => l10n.exportStageSticker,
-      ExportStage.tray => l10n.exportStageTray,
+      ExportStage.tray || ExportStage.sound => l10n.exportStageTray,
     };
     final error = _error;
 

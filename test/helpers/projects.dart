@@ -72,3 +72,18 @@ StickerProject gifProject() {
     ),
   );
 }
+
+extension ProjectTestCopy on StickerProject {
+  StickerProject copyWithTrim(Duration length) => StickerProject(
+    source: source,
+    crop: crop,
+    trim: TrimWindow.fit(
+      sourceDuration: source.duration,
+      desired: length,
+      start: trim.start,
+      loops: source.kind == MediaKind.gif,
+    ),
+    audio: audio,
+    backgroundArgb: backgroundArgb,
+  );
+}

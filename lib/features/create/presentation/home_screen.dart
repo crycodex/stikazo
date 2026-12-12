@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,7 +42,11 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       if (file == null) return;
       setState(() => _loading = true);
       final media = await ref.read(mediaProbeProvider).probe(file.path);
-      await router.push('/editor', extra: media);
+      if (!mounted) return;
+      setState(() => _loading = false);
+      // Sin await: el editor puede cerrarse con go('/') y ese Future nunca
+      // se completaría, dejando la capa de carga pegada.
+      unawaited(router.push('/editor', extra: media));
     } on Object catch (e) {
       messenger.showSnackBar(SnackBar(content: Text(failureMessage(l10n, e))));
     } finally {

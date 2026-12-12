@@ -37,8 +37,9 @@ dependencies:
   share_plus: ^13.3.1
   url_launcher: ^6.3.3
   video_player: ^2.14.1
-  # Ver docs/ADR-002-whatsapp.md
-  whatsapp_stickers_injector: ^1.2.0
+  # Fork local con sonidos por sticker. Ver docs/ADR-002-whatsapp.md
+  whatsapp_stickers_injector:
+    path: packages/whatsapp_stickers_injector
 
 dev_dependencies:
   build_runner: ^2.17.1

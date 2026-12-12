@@ -8,7 +8,13 @@ String failureMessage(AppLocalizations l10n, Object error) => switch (error) {
   UnsupportedCodecFailure() => l10n.errorUnsupportedCodec,
   WhatsAppMissingFailure() => l10n.errorWhatsAppMissing,
   EncodingFailure() => l10n.errorEncoding,
-  StickerPackFailure() => l10n.errorPack,
+  StickerPackFailure(:final problem) => switch (problem) {
+    StickerPackProblem.notEnoughStickers => l10n.errorPackNotEnough,
+    StickerPackProblem.alreadyAdded => l10n.errorPackAlreadyAdded,
+    StickerPackProblem.cancelled => l10n.errorPackCancelled,
+    StickerPackProblem.invalidSticker => l10n.errorPackInvalid,
+    StickerPackProblem.other => l10n.errorPack,
+  },
   _ => l10n.errorUnknown,
 };
 

@@ -17,6 +17,12 @@ abstract final class FfmpegArgs {
   static String seconds(Duration d) =>
       (d.inMicroseconds / Duration.microsecondsPerSecond).toStringAsFixed(3);
 
+  /// Sin metadatos de la fuente (GPS, modelo del teléfono, fechas).
+  static const List<String> stripMetadata = [
+    '-map_metadata', '-1', //
+    '-map_chapters', '-1',
+  ];
+
   /// Color `0xRRGGBB` a partir de ARGB.
   static String rgbHex(int argb) =>
       '0x${(argb & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}';
@@ -129,6 +135,7 @@ abstract final class FfmpegArgs {
       args.add('-an');
     }
     args.addAll([
+      ...stripMetadata,
       ...videoEncoderOptions(videoEncoder),
       '-r', '$fps', //
       '-movflags', '+faststart',
@@ -152,6 +159,7 @@ abstract final class FfmpegArgs {
       '${visualChain(p, size: size, fps: params.fps)},format=yuva420p[v]',
       '-map', '[v]',
       '-an',
+      ...stripMetadata,
       '-c:v', 'libwebp_anim',
       '-lossless', '0',
       '-quality', '${params.quality}',
@@ -173,10 +181,52 @@ abstract final class FfmpegArgs {
     '-vf',
     '${p.crop.toFilter()},$_staticScale,format=yuva420p',
     '-frames:v', '1',
+    ...stripMetadata,
     '-c:v', 'libwebp',
     '-quality', '$quality',
     output,
   ];
+
+  /// Sonido del sticker para el pack: Opus mono 48 kHz normalizado.
+  ///
+  /// Devuelve `null` si el proyecto no tiene audio.
+  static List<String>? stickerSound(
+    StickerProject p, {
+    required String output,
+  }) {
+    final audio = p.resolvedAudio;
+    if (audio == null) return null;
+    final length = p.trim.length > StickerSoundSpec.maxDuration
+        ? StickerSoundSpec.maxDuration
+        : p.trim.length;
+    final timing = AudioTiming.compute(
+      audioStart: audio.start,
+      offset: p.audio.offset,
+    );
+    final dur = seconds(length);
+    return [
+      '-hide_banner', '-y', //
+      '-ss', seconds(timing.seek),
+      '-t', dur,
+      '-i', audio.path,
+      '-map', '0:a:0',
+      '-vn',
+      '-af',
+      [
+        'adelay=${timing.delay.inMilliseconds}:all=1',
+        'atrim=0:$dur',
+        StickerSoundSpec.loudnorm,
+        'aresample=${StickerSoundSpec.sampleRate}',
+      ].join(','),
+      '-ac', '1',
+      '-ar', '${StickerSoundSpec.sampleRate}',
+      '-c:a', 'libopus',
+      '-b:a', '${StickerSoundSpec.bitrateKbps}k',
+      ...stripMetadata,
+      '-t', dur,
+      output,
+    ];
+  }
 
   /// Ícono de bandeja PNG 96×96 desde el primer frame de la ventana.
   static List<String> trayPng(StickerProject p, {required String output}) {
@@ -185,8 +235,15 @@ abstract final class FfmpegArgs {
       '-hide_banner', '-y', //
       if (p.source.kind != MediaKind.image) ...['-ss', seconds(p.trim.start)],
       '-i', p.source.path,
-      '-vf', '${p.crop.toFilter()},scale=$size:$size:flags=lanczos',
+      // rgb24: PNG de 8 bits aunque la fuente sea HDR de 10 bits (si no,
+      // sale en 16 bits y supera los 50 KB que exige WhatsApp).
+      '-vf',
+      '${p.crop.toFilter()},scale=$size:$size:flags=lanczos,format=rgb24',
       '-frames:v', '1',
+      ...stripMetadata,
+      '-compression_level', '9',
+      // Un solo archivo, no una secuencia image2 (evita el aviso de FFmpeg).
+      '-update', '1',
       output,
     ];
   }

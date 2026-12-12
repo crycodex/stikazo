@@ -1413,11 +1413,10 @@ packages:
   whatsapp_stickers_injector:
     dependency: "direct main"
     description:
-      name: whatsapp_stickers_injector
-      sha256: "871de8ea7fcf4a7510ba36a3fe39378aaab5a5f60fceba39d7d8b9078da0861a"
-      url: "https://pub.dev"
-    source: hosted
-    version: "1.2.0"
+      path: "packages/whatsapp_stickers_injector"
+      relative: true
+    source: path
+    version: "1.2.0+stikazo.1"
   win32:
     dependency: transitive
     description:
