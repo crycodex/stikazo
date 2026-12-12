@@ -27,9 +27,10 @@ flutter run
 
 ```
 lib/
-  app/        App, router (go_router) y tema M3 claro/oscuro
+  app/        App, router (go_router, 3 pestañas), tema verde/negro/blanco y logo
   core/       config/export_specs.dart (límites de exportación), errors, ffmpeg, permissions, storage, platform
-  features/   create · editor · audio · export · library · onboarding, cada uno con data/domain/presentation
+  features/   create · editor · audio · export · library · packs · settings · onboarding
+assets/brand/ logo (SVG maestros, icono de app, splash)
   l10n/       app_es.arb (plantilla) y app_en.arb
 docs/         ADRs
 ```
@@ -49,3 +50,11 @@ docs/         ADRs
   - «Mis creaciones» guarda carpetas en documentos; Drift llega en Fase 4.
 
 Pruebas: `flutter test`. Las que corren FFmpeg real (`test/core/ffmpeg/ffmpeg_desktop_test.dart`, etiqueta `ffmpeg`) usan el `ffmpeg` de macOS y se saltan si no está instalado. Los fixtures de `test/fixtures` son sintéticos (lavfi).
+
+- **Fase 2** (app completa):
+  - Logo «sticker sonoro» (sticker redondo que se despega con un ecualizador). Iconos: `dart run flutter_launcher_icons`; splash: `dart run flutter_native_splash:create`. Fuentes en `assets/brand/`.
+  - Tema tipo WhatsApp (`AppColors` en `lib/app/theme.dart`) con modo claro, oscuro y automático.
+  - Pestañas: Stickers (colección con filtros y selección múltiple para borrar, compartir o agregar a un pack) · Packs · Ajustes.
+  - Packs con nombre en `packs.json`: los stickers nuevos van solos al pack más reciente de su tipo. Quien venía de la Fase 1 recibe sus packs automáticos ya migrados.
+  - Texto encima de cualquier sticker: un PNG transparente hecho con `StickerTextPainter` que FFmpeg superpone con `overlay`. También hay stickers solo de texto y fotos con la cámara.
+  - Introducción la primera vez. Las preferencias se guardan en `settings.json`.
